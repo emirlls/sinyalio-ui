@@ -1,6 +1,10 @@
 import { Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Can } from '@/features/auth/components/Can';
+import { DeleteAccountCard } from '@/features/me/components/DeleteAccountCard';
+import { MyDataCard } from '@/features/me/components/MyDataCard';
 import { EmailPreferenceCard } from '@/features/notifications/components/EmailPreferenceCard';
+import { PrivacyPermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { PageHeader } from '@/shared/ui/States';
 import { AccountProfileCard } from '../components/AccountProfileCard';
@@ -18,6 +22,12 @@ export default function AccountPage() {
         <div className="space-y-6">
           <ChangePasswordCard />
           <EmailPreferenceCard />
+          <Can permission={PrivacyPermissions.Default}>
+            <MyDataCard />
+          </Can>
+          <Can permission={PrivacyPermissions.Delete}>
+            <DeleteAccountCard />
+          </Can>
         </div>
       </div>
     </div>

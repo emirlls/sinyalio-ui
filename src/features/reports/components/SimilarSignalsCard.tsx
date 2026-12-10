@@ -6,7 +6,6 @@ import { Can } from '@/features/auth/components/Can';
 import { SignalStatusBadge } from '@/features/signals/components/SignalStatusBadge';
 import { useConfirmSignal } from '@/features/signals/queries';
 import { ConfirmationType } from '@/features/signals/types';
-import { getErrorMessage } from '@/shared/api/errors';
 import { signalPath } from '@/shared/config/paths';
 import { SignalPermissions } from '@/shared/domain/permissions';
 import { Button } from '@/shared/ui/Button';
@@ -66,7 +65,6 @@ function SimilarSignalRow({ signal }: { signal: SimilarSignal }) {
                 { type: ConfirmationType.Experiencing, comment: null, observedAt: null },
                 {
                   onSuccess: () => toast.success(t('reports.similar.joined')),
-                  onError: (error) => toast.error(getErrorMessage(error)),
                 },
               )
             }

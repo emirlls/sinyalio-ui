@@ -35,6 +35,11 @@ export const CategoryPermissions = {
   Manage: name('Categories', 'Manage'),
 } as const;
 
+export const PrivacyPermissions = {
+  Default: name('Privacy', 'Default'),
+  Delete: name('Privacy', 'Delete'),
+} as const;
+
 type ValuesOf<T> = T[keyof T];
 
 export type PermissionName =
@@ -42,4 +47,5 @@ export type PermissionName =
   | ValuesOf<typeof ReportPermissions>
   | ValuesOf<typeof SignalPermissions>
   | ValuesOf<typeof ModerationPermissions>
-  | ValuesOf<typeof CategoryPermissions>;
+  | ValuesOf<typeof CategoryPermissions>
+  | ValuesOf<typeof PrivacyPermissions>;

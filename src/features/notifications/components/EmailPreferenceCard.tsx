@@ -1,7 +1,5 @@
 import { Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
-import { getErrorMessage } from '@/shared/api/errors';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { Switch } from '@/shared/ui/Switch';
 import { useNotificationPreference, useUpdateNotificationPreference } from '../queries';
@@ -19,9 +17,7 @@ export function EmailPreferenceCard() {
         <Switch
           checked={update.variables?.emailEnabled ?? preference.data?.emailEnabled ?? true}
           disabled={preference.isPending || update.isPending}
-          onCheckedChange={(emailEnabled) =>
-            update.mutate({ emailEnabled }, { onError: (error) => toast.error(getErrorMessage(error)) })
-          }
+          onCheckedChange={(emailEnabled) => update.mutate({ emailEnabled })}
           label={t('notifications.preference.email')}
           description={t('notifications.preference.emailHint')}
         />

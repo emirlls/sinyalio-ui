@@ -1,4 +1,5 @@
 import {
+  Bell,
   ClipboardList,
   House,
   Map as MapIcon,
@@ -11,7 +12,12 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useIsAuthenticated, usePermissions } from '@/features/auth/queries';
 import { paths } from '@/shared/config/paths';
-import { CategoryPermissions, ModerationPermissions, ReportPermissions } from '@/shared/domain/permissions';
+import {
+  CategoryPermissions,
+  ModerationPermissions,
+  ReportPermissions,
+  SignalPermissions,
+} from '@/shared/domain/permissions';
 
 export interface NavEntry {
   to: string;
@@ -55,6 +61,9 @@ export function useNavigation(): NavSection[] {
       end: true,
       mobile: true,
     });
+  }
+  if (hasAll(ReportPermissions.Default, SignalPermissions.Default)) {
+    main.push({ to: paths.following, label: t('nav.following'), icon: <Bell /> });
   }
   if (hasAll(ModerationPermissions.Default)) {
     main.push({ to: paths.moderation, label: t('nav.moderation'), icon: <ShieldCheck /> });

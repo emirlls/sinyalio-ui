@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Can } from '@/features/auth/components/Can';
-import { getErrorMessage } from '@/shared/api/errors';
 import { CategoryPermissions } from '@/shared/domain/permissions';
 import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
@@ -54,7 +53,6 @@ function MatchingRow({ category }: { category: CategoryMatching }) {
         setDays(String(saved.windowDays));
         toast.success(t('matching.saved'));
       },
-      onError: (error) => toast.error(getErrorMessage(error)),
     });
 
   return (
