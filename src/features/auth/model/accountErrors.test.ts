@@ -18,6 +18,10 @@ describe('classifyLoginError', () => {
     });
   });
 
+  it('recognises a sign-in refused until the e-mail address is confirmed', () => {
+    expect(classifyLoginError(oauthError('RequiresConfirmUser'))).toEqual({ kind: 'emailNotConfirmed' });
+  });
+
   it('keeps other failures generic', () => {
     expect(classifyLoginError(oauthError('Something else'))).toEqual({ kind: 'other' });
     expect(classifyLoginError(new ApiError({ message: 'x', kind: 'network' }))).toEqual({ kind: 'other' });

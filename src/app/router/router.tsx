@@ -2,6 +2,7 @@ import { lazy, Suspense, type ComponentType } from 'react';
 import { createBrowserRouter } from 'react-router';
 import { PageLoader } from '@/shared/ui/Spinner';
 import { AppShell } from '../layouts/AppShell';
+import { AuthLayout } from '../layouts/AuthLayout';
 import { RootLayout } from '../layouts/RootLayout';
 import { NotFoundPage, RouteErrorPage } from '../pages/StatusPages';
 import { GuestOnly, RequireAuth } from './guards';
@@ -23,7 +24,31 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <GuestOnly />,
-        children: [{ path: '/welcome', element: page(() => import('@/features/landing/pages/LandingPage')) }],
+        children: [
+          { path: '/welcome', element: page(() => import('@/features/landing/pages/LandingPage')) },
+          {
+            element: <AuthLayout />,
+            children: [
+              { path: '/login', element: page(() => import('@/features/auth/pages/LoginPage')) },
+              { path: '/register', element: page(() => import('@/features/auth/pages/RegisterPage')) },
+              {
+                path: '/forgot-password',
+                element: page(() => import('@/features/auth/pages/ForgotPasswordPage')),
+              },
+              {
+                path: '/reset-password',
+                element: page(() => import('@/features/auth/pages/ResetPasswordPage')),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        // Opened from the emailed link, signed in or not.
+        element: <AuthLayout />,
+        children: [
+          { path: '/confirm-email', element: page(() => import('@/features/auth/pages/ConfirmEmailPage')) },
+        ],
       },
       {
         element: <RequireAuth />,
@@ -33,6 +58,7 @@ export const router = createBrowserRouter([
             errorElement: <RouteErrorPage />,
             children: [
               { index: true, element: page(() => import('@/features/home/pages/HomePage')) },
+              { path: '/account', element: page(() => import('@/features/account/pages/AccountPage')) },
               { path: '*', element: <NotFoundPage /> },
             ],
           },
