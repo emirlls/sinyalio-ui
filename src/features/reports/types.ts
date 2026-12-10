@@ -1,3 +1,4 @@
+import type { SignalSummary } from '@/features/signals/types';
 /** Sinyalio.Enums.ReportStatus: where the report is in its owner's hands. */
 export const ReportStatus = {
   Draft: 0,
@@ -100,3 +101,8 @@ export const ReportLimits = {
 
 /** The photo types the API keeps; it recognizes them by their content, this only filters the file dialog. */
 export const ACCEPTED_IMAGE_TYPES = 'image/jpeg,image/png,image/webp';
+
+/** A published signal the report may already be part of; the distance is rounded to 50 m. */
+export interface SimilarSignal extends SignalSummary {
+  distanceMeters: number;
+}

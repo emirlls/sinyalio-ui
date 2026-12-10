@@ -10,6 +10,7 @@ export const paths = {
   newReport: '/reports/new',
   myReports: '/reports',
   moderation: '/moderation',
+  matching: '/matching',
   explore: '/explore',
 } as const;
 

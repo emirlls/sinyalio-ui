@@ -5,6 +5,7 @@ import { reportsApi } from './api';
 import type { MyReport, ReportSave, ReportStatus } from './types';
 
 export const reportKeys = {
+  similar: (id: string) => ['reports', 'similar', id] as const,
   all: ['reports'] as const,
   mine: (page: number, status: ReportStatus | null) => ['reports', 'mine', page, status] as const,
   detail: (id: string) => ['reports', 'detail', id] as const,
@@ -92,3 +93,10 @@ export const useAttachmentUrl = (id: string, attachmentId: string, source: Photo
   }, [blob.data]);
   return { url, isError: blob.isError };
 };
+
+export const useSimilarSignals = (id: string, enabled: boolean) =>
+  useQuery({
+    queryKey: reportKeys.similar(id),
+    queryFn: async () => (await reportsApi.getSimilarSignals(id)).items,
+    enabled,
+  });

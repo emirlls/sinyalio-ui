@@ -4,8 +4,11 @@ import { Link } from 'react-router';
 import { SignalStatusBadge } from '@/features/signals/components/SignalStatusBadge';
 import { signalPath } from '@/shared/config/paths';
 import { cn } from '@/shared/lib/cn';
+import { Badge } from '@/shared/ui/Badge';
 import { Skeleton } from '@/shared/ui/States';
+import { candidateReasons } from '../model/candidate';
 import { useSignalCandidates } from '../queries';
+import type { SignalCandidate } from '../types';
 
 interface SignalChoiceProps {
   reportId: string;
@@ -24,6 +27,11 @@ const optionClass = (checked: boolean) =>
 export function SignalChoice({ reportId, value, onChange }: SignalChoiceProps) {
   const { t } = useTranslation();
   const candidates = useSignalCandidates(reportId);
+  const reasonText = (candidate: SignalCandidate) => {
+    const { distance, days, textPercent } = candidateReasons(candidate);
+    const seen = days === 0 ? t('moderation.seenToday') : t('moderation.seenDaysAgo', { count: days });
+    return t('moderation.reasons', { distance, seen, textPercent });
+  };
 
   return (
     <fieldset className="space-y-2">
@@ -58,10 +66,10 @@ export function SignalChoice({ reportId, value, onChange }: SignalChoiceProps) {
             <span className="flex flex-wrap items-center gap-2">
               <span className="font-medium break-words">{candidate.title}</span>
               <SignalStatusBadge status={candidate.status} />
+              {candidate.isSuggested && <Badge tone="primary">{t('moderation.suggested')}</Badge>}
             </span>
             <span className="block text-muted">
-              {t('moderation.distance', { meters: candidate.distanceMeters })} ·{' '}
-              {t('signals.reportCount', { count: candidate.reportCount })}
+              {reasonText(candidate)} · {t('signals.reportCount', { count: candidate.reportCount })}
             </span>
           </span>
           <Link

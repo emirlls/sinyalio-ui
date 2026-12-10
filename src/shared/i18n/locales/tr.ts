@@ -24,6 +24,7 @@ export const tr = {
     explore: 'Keşfet',
     myReports: 'Bildirimlerim',
     moderation: 'Moderasyon',
+    matching: 'Eşleştirme',
     account: 'Hesap',
     logout: 'Çıkış yap',
     more: 'Daha fazla',
@@ -75,6 +76,12 @@ export const tr = {
     locationUnavailable: 'Konum alınamadı; yeri haritada işaretle.',
   },
   reports: {
+    similar: {
+      title: 'Bu sorun zaten bildirildi mi?',
+      text: 'Yakında benzer sinyaller var. Aynı sorunu yaşıyorsanız katılmanız yeterli; yine de kendi bildiriminizi gönderebilirsiniz.',
+      distance: 'yaklaşık {{meters}} m',
+      joined: 'Sinyale katıldınız.',
+    },
     newTitle: 'Sorun bildir',
     newText:
       'Gördüğün sorunu anlat ve haritada işaretle. Önce taslak olarak kaydedilir; fotoğraf ekleyip gönderirsin.',
@@ -164,6 +171,20 @@ export const tr = {
       location: 'Haritada sorunun yerini işaretle.',
     },
   },
+  matching: {
+    title: 'Eşleştirme ayarları',
+    description: 'Bir bildirime hangi sinyallerin önerileceği: kategoriye göre mesafe ve süre.',
+    custom: 'Özel',
+    default: 'Varsayılan',
+    summary: '{{meters}} m · {{days}} gün',
+    radius: '{{name}} için mesafe (m)',
+    window: '{{name}} için süre (gün)',
+    meters: 'm',
+    days: 'gün',
+    save: 'Kaydet',
+    reset: 'Varsayılana dön',
+    saved: 'Eşleştirme ayarı kaydedildi.',
+  },
   moderation: {
     title: 'Moderasyon',
     queueText:
@@ -181,6 +202,10 @@ export const tr = {
     newSignalHint: 'Yakında aynı sorunu anlatan bir sinyal yoksa.',
     noCandidates: 'Yakında aynı kategoride sinyal yok; bildirim yeni bir sinyal başlatır.',
     distance: '{{meters}} m',
+    suggested: 'Önerilen',
+    reasons: '{{distance}} m · {{seen}} · başlık %{{textPercent}} benzer',
+    seenToday: 'bugün görüldü',
+    seenDaysAgo: '{{count}} gün önce görüldü',
     viewSignal: 'Sinyali gör',
     publishedTitle: 'Yayında',
     move: 'Sinyali değiştir',

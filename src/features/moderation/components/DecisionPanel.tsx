@@ -18,8 +18,10 @@ import {
   useMoveReport,
   useRejectReport,
   useRequestEdit,
+  useSignalCandidates,
   useUnpublishReport,
 } from '../queries';
+import { initialSignalChoice } from '../model/candidate';
 import type { ModerationReport } from '../types';
 import { decisionSchema, type DecisionKind, type DecisionValues } from '../validation';
 import { CategoryFields, type CategoryChoice } from './CategoryFields';
@@ -125,7 +127,11 @@ function ApproveForm({ report, onDone }: { report: ModerationReport; onDone: () 
     subCategoryId: report.subCategoryId ?? '',
   });
   const [note, setNote] = useState('');
-  const [signalId, setSignalId] = useState<string | null>(null);
+  const candidates = useSignalCandidates(report.id);
+  // Untouched, the form follows the suggestion once the candidates arrive.
+  const [chosenSignalId, setSignalId] = useState<string | null | undefined>(undefined);
+  const signalId =
+    chosenSignalId === undefined ? initialSignalChoice(candidates.data?.items) : chosenSignalId;
   const recategorized = category.categoryId !== report.categoryId;
   const changed = recategorized || category.subCategoryId !== (report.subCategoryId ?? '');
 

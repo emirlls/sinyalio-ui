@@ -13,6 +13,7 @@ import { ErrorState, PageHeader } from '@/shared/ui/States';
 import { AttachmentList } from '../components/AttachmentList';
 import { ModerationNotice } from '../components/ModerationNotice';
 import { ReportFacts } from '../components/ReportFacts';
+import { SimilarSignalsCard } from '../components/SimilarSignalsCard';
 import { ReportStatusBadge } from '../components/ReportStatusBadge';
 import { useDeleteReport, useMyReport, useSubmitReport, useWithdrawReport } from '../queries';
 import { ModerationStatus, ReportStatus, type MyReport } from '../types';
@@ -48,6 +49,7 @@ function ReportDetail({ report }: { report: MyReport }) {
       )}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="space-y-6">
+          {isDraft && <SimilarSignalsCard reportId={report.id} />}
           <Card>
             <CardContent className="pt-6">
               <p className="text-[0.95rem] leading-relaxed whitespace-pre-line">{report.description}</p>

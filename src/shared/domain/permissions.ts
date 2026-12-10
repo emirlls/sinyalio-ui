@@ -30,10 +30,16 @@ export const ModerationPermissions = {
   Manage: name('Moderation', 'Manage'),
 } as const;
 
+export const CategoryPermissions = {
+  Default: name('Categories', 'Default'),
+  Manage: name('Categories', 'Manage'),
+} as const;
+
 type ValuesOf<T> = T[keyof T];
 
 export type PermissionName =
   | ValuesOf<typeof IdentityPermissions>
   | ValuesOf<typeof ReportPermissions>
   | ValuesOf<typeof SignalPermissions>
-  | ValuesOf<typeof ModerationPermissions>;
+  | ValuesOf<typeof ModerationPermissions>
+  | ValuesOf<typeof CategoryPermissions>;

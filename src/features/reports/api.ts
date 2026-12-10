@@ -1,6 +1,6 @@
 import { api, SINYALIO_API } from '@/shared/api/http';
-import type { PagedRequest, PagedResult } from '@/shared/api/types';
-import type { MyReport, ReportSave, ReportStatus } from './types';
+import type { ListResult, PagedRequest, PagedResult } from '@/shared/api/types';
+import type { MyReport, ReportSave, ReportStatus, SimilarSignal } from './types';
 
 const base = `${SINYALIO_API}/reports`;
 
@@ -12,6 +12,8 @@ export interface MyReportListRequest extends PagedRequest {
 export const reportsApi = {
   getMine: (params: MyReportListRequest) => api.get<PagedResult<MyReport>>(`${base}/my`, { params }),
   get: (id: string) => api.get<MyReport>(`${base}/${id}`),
+  /** Published signals that look like the report (spec §5.2: "Bu sorun zaten bildirildi mi?"). */
+  getSimilarSignals: (id: string) => api.get<ListResult<SimilarSignal>>(`${base}/${id}/similar-signals`),
   create: (body: ReportSave) => api.post<MyReport>(base, body),
   update: (id: string, body: ReportSave) => api.put<MyReport>(`${base}/${id}`, body),
   /** Deletes a draft; a submitted report is refused and can only be withdrawn. */

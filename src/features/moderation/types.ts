@@ -56,6 +56,14 @@ export interface DecisionBody {
 }
 
 /** A signal a report could join, and how far it is from the report's exact place. */
+/** A signal a report could join, with the reasons it was offered. */
 export interface SignalCandidate extends SignalSummary {
   distanceMeters: number;
+  daysSinceLastSeen: number;
+  /** Title similarity, 0 to 1. */
+  textSimilarity: number;
+  /** Overall fit, 0 to 1. */
+  score: number;
+  /** The best candidate when it fits well; the moderator still decides. */
+  isSuggested: boolean;
 }
