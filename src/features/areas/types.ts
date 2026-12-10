@@ -14,6 +14,9 @@ export interface Area {
   name: string;
   /** The name with its parents, e.g. "Moda Mahallesi, Kadıköy, İstanbul". */
   displayPath: string;
+  /** A point inside the area, where a map centres on it; null for an area without one. */
+  latitude: number | null;
+  longitude: number | null;
 }
 
 /** The areas a point lies in; a level is null outside every area of it. */

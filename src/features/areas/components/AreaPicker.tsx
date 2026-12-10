@@ -54,8 +54,13 @@ export function AreaPicker({ value, onChange, initialCityId = null }: AreaPicker
       <div className="relative">
         <SearchField value={text} onChange={setText} placeholder={t('areas.search')} />
         {showResults && (
-          <ul className="mt-2 max-h-72 overflow-auto rounded-xl border border-border bg-surface" role="listbox">
-            {search.data?.length === 0 && <li className="px-4 py-3 text-sm text-muted">{t('areas.noResults')}</li>}
+          <ul
+            className="mt-2 max-h-72 overflow-auto rounded-xl border border-border bg-surface"
+            role="listbox"
+          >
+            {search.data?.length === 0 && (
+              <li className="px-4 py-3 text-sm text-muted">{t('areas.noResults')}</li>
+            )}
             {search.data?.slice(0, SEARCH_RESULT_LIMIT).map((area) => (
               <li key={area.id} role="option" aria-selected={value?.id === area.id}>
                 <button

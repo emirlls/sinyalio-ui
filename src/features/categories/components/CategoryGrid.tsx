@@ -64,7 +64,9 @@ export function CategoryGrid() {
                 </div>
               </div>
               {group.children.length > 0 && (
-                <p className="mt-3 text-sm text-muted">{group.children.map((c) => c.displayName).join(' · ')}</p>
+                <p className="mt-3 text-sm text-muted">
+                  {group.children.map((c) => c.displayName).join(' · ')}
+                </p>
               )}
             </Card>
           </li>

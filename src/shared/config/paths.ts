@@ -7,7 +7,12 @@ export const paths = {
   resetPassword: '/reset-password',
   confirmEmail: '/confirm-email',
   account: '/account',
+  newReport: '/reports/new',
+  myReports: '/reports',
 } as const;
+
+export const reportPath = (id: string) => `/reports/${id}`;
+export const editReportPath = (id: string) => `/reports/${id}/edit`;
 
 /** Builds /login?returnUrl=… so the user comes back to where they were. */
 export const loginWithReturn = (returnUrl: string, page: 'login' | 'register' = 'login') =>

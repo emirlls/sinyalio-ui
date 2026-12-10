@@ -1,11 +1,12 @@
 import { lazy, Suspense, type ComponentType } from 'react';
 import { createBrowserRouter } from 'react-router';
+import { ReportPermissions } from '@/shared/domain/permissions';
 import { PageLoader } from '@/shared/ui/Spinner';
 import { AppShell } from '../layouts/AppShell';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { RootLayout } from '../layouts/RootLayout';
 import { NotFoundPage, RouteErrorPage } from '../pages/StatusPages';
-import { GuestOnly, RequireAuth } from './guards';
+import { GuestOnly, RequireAuth, RequirePermission } from './guards';
 
 /** Code-split page: each route downloads its own chunk on first visit. */
 const page = (load: () => Promise<{ default: ComponentType }>) => {
@@ -59,6 +60,29 @@ export const router = createBrowserRouter([
             children: [
               { index: true, element: page(() => import('@/features/home/pages/HomePage')) },
               { path: '/account', element: page(() => import('@/features/account/pages/AccountPage')) },
+              {
+                element: <RequirePermission permission={ReportPermissions.Default} />,
+                children: [
+                  { path: '/reports', element: page(() => import('@/features/reports/pages/MyReportsPage')) },
+                  {
+                    path: '/reports/:id',
+                    element: page(() => import('@/features/reports/pages/ReportDetailPage')),
+                  },
+                ],
+              },
+              {
+                element: <RequirePermission permission={ReportPermissions.Manage} />,
+                children: [
+                  {
+                    path: '/reports/new',
+                    element: page(() => import('@/features/reports/pages/NewReportPage')),
+                  },
+                  {
+                    path: '/reports/:id/edit',
+                    element: page(() => import('@/features/reports/pages/EditReportPage')),
+                  },
+                ],
+              },
               { path: '*', element: <NotFoundPage /> },
             ],
           },

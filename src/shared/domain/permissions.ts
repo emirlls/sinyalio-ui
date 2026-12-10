@@ -12,6 +12,12 @@ export const IdentityPermissions = {
   Roles: 'AbpIdentity.Roles',
 } as const;
 
+/** A signed-in user's own reports (granted to every citizen). */
+export const ReportPermissions = {
+  Default: name('Reports', 'Default'),
+  Manage: name('Reports', 'Manage'),
+} as const;
+
 type ValuesOf<T> = T[keyof T];
 
-export type PermissionName = ValuesOf<typeof IdentityPermissions>;
+export type PermissionName = ValuesOf<typeof IdentityPermissions> | ValuesOf<typeof ReportPermissions>;

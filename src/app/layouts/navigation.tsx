@@ -1,7 +1,9 @@
-import { House, Settings } from 'lucide-react';
+import { ClipboardList, House, MapPinPlus, Settings } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { usePermissions } from '@/features/auth/queries';
 import { paths } from '@/shared/config/paths';
+import { ReportPermissions } from '@/shared/domain/permissions';
 
 export interface NavEntry {
   to: string;
@@ -24,11 +26,25 @@ export interface NavSection {
  */
 export function useNavigation(): NavSection[] {
   const { t } = useTranslation();
+  const { hasAll } = usePermissions();
+  const main: NavEntry[] = [
+    { to: paths.home, label: t('nav.home'), icon: <House />, end: true, mobile: true },
+  ];
+  if (hasAll(ReportPermissions.Manage)) {
+    main.push({ to: paths.newReport, label: t('nav.newReport'), icon: <MapPinPlus />, mobile: true });
+  }
+  if (hasAll(ReportPermissions.Default)) {
+    // `end`: /reports/new has its own entry, and only one entry should light up.
+    main.push({
+      to: paths.myReports,
+      label: t('nav.myReports'),
+      icon: <ClipboardList />,
+      end: true,
+      mobile: true,
+    });
+  }
   return [
-    {
-      key: 'main',
-      items: [{ to: paths.home, label: t('nav.home'), icon: <House />, end: true, mobile: true }],
-    },
+    { key: 'main', items: main },
     {
       key: 'account',
       items: [{ to: paths.account, label: t('nav.account'), icon: <Settings />, mobile: true }],

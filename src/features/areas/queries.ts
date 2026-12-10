@@ -8,6 +8,8 @@ const AREA_STALE_TIME = 60 * 60_000;
 export const areaKeys = {
   children: (parentId: string | null) => ['areas', 'children', parentId] as const,
   search: (filter: string) => ['areas', 'search', filter] as const,
+  resolve: (latitude: number | null, longitude: number | null) =>
+    ['areas', 'resolve', latitude, longitude] as const,
 };
 
 /** The areas under `parentId` (the cities when null); disabled with `enabled: false` until a parent is chosen. */
@@ -29,5 +31,17 @@ export const useAreaSearch = (filter: string) => {
     enabled: text.length >= AREA_SEARCH_MIN_LENGTH,
     staleTime: AREA_STALE_TIME,
     placeholderData: keepPreviousData,
+  });
+};
+
+/** The areas holding a point; null levels outside them. Rounded so small pin moves reuse the answer. */
+export const useAreaResolution = (point: { latitude: number; longitude: number } | null) => {
+  const latitude = point ? Math.round(point.latitude * 1e5) / 1e5 : null;
+  const longitude = point ? Math.round(point.longitude * 1e5) / 1e5 : null;
+  return useQuery({
+    queryKey: areaKeys.resolve(latitude, longitude),
+    queryFn: () => areasApi.resolve(latitude!, longitude!),
+    enabled: latitude !== null && longitude !== null,
+    staleTime: AREA_STALE_TIME,
   });
 };

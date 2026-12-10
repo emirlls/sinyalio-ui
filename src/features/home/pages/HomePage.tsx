@@ -28,7 +28,12 @@ export default function HomePage() {
       <Card>
         <CardHeader title={t('home.areaTitle')} description={t('home.areaText')} />
         <CardContent>
-          <AreaPicker key={city?.id ?? 'none'} value={area} onChange={setArea} initialCityId={city?.id ?? null} />
+          <AreaPicker
+            key={city?.id ?? 'none'}
+            value={area}
+            onChange={setArea}
+            initialCityId={city?.id ?? null}
+          />
         </CardContent>
       </Card>
 

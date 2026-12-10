@@ -89,8 +89,12 @@ export const api = {
   upload: async <T>(url: string, form: FormData, options?: RequestOptions) =>
     (await http.post<T>(url, form, { ...toConfig(options), timeout: 120_000 })).data,
   /** Files (resumes) come back as blobs so they can be saved without exposing the token in a URL. */
-  download: async (url: string, options?: RequestOptions) =>
-    (await http.get<Blob>(url, { ...toConfig(options), responseType: 'blob' })).data,
+  download: async (url: string, options?: RequestOptions) => {
+    const config = toConfig(options);
+    // The client asks for JSON by default; a file must be asked for as itself, or MVC serializes the stream object.
+    const headers = { ...config.headers, Accept: '*/*' };
+    return (await http.get<Blob>(url, { ...config, headers, responseType: 'blob' })).data;
+  },
 };
 
 /** Route prefix of the Sinyalio controllers (SinyalioRemoteServiceConsts.RoutePrefix). */
