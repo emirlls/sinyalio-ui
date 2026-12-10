@@ -7,7 +7,8 @@ import { ModerationNotice } from '@/features/reports/components/ModerationNotice
 import { ReportFacts } from '@/features/reports/components/ReportFacts';
 import { ReportStatusBadge } from '@/features/reports/components/ReportStatusBadge';
 import { ModerationStatus, ReportStatus } from '@/features/reports/types';
-import { paths } from '@/shared/config/paths';
+import { paths, signalPath } from '@/shared/config/paths';
+import { ButtonLink } from '@/shared/ui/Button';
 import { ModerationPermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { MapView } from '@/shared/map/MapView';
@@ -15,7 +16,7 @@ import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { PageLoader } from '@/shared/ui/Spinner';
 import { ErrorState, PageHeader } from '@/shared/ui/States';
 import { CaseHistory } from '../components/CaseHistory';
-import { DecisionPanel } from '../components/DecisionPanel';
+import { DecisionPanel, PublishedPanel } from '../components/DecisionPanel';
 import { moderationPhotos, useModerationReport } from '../queries';
 import type { ModerationReport } from '../types';
 
@@ -37,6 +38,8 @@ function ReportReview({ report }: { report: ModerationReport }) {
   const pending =
     report.status === ReportStatus.Submitted && report.moderationStatus === ModerationStatus.Pending;
   const own = user?.id === report.ownerId;
+  const published =
+    report.status === ReportStatus.Submitted && report.moderationStatus === ModerationStatus.Approved;
 
   return (
     <>
@@ -44,6 +47,13 @@ function ReportReview({ report }: { report: ModerationReport }) {
         title={report.title}
         eyebrow={<ReportStatusBadge report={report} />}
         back={{ to: paths.moderation, label: t('moderation.back') }}
+        actions={
+          report.signalId && (
+            <ButtonLink to={signalPath(report.signalId)} variant="secondary">
+              {t('moderation.viewSignal')}
+            </ButtonLink>
+          )
+        }
       />
       <ModerationNotice report={report} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -77,6 +87,11 @@ function ReportReview({ report }: { report: ModerationReport }) {
                 <DecisionPanel report={report} />
               </Can>
             ))}
+          {published && !own && (
+            <Can permission={ModerationPermissions.Manage}>
+              <PublishedPanel report={report} />
+            </Can>
+          )}
           <Card>
             <CardHeader title={t('reports.location')} description={report.areaPath} />
             <CardContent className="space-y-5">

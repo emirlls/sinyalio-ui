@@ -12,6 +12,7 @@ export interface QueueFilter {
 export const moderationKeys = {
   queue: (page: number, filter: QueueFilter) => ['moderation', 'queue', page, filter] as const,
   report: (id: string) => ['moderation', 'report', id] as const,
+  candidates: (id: string) => ['moderation', 'candidates', id] as const,
 };
 
 export const moderationPhotos: PhotoSource = { scope: 'moderation', load: moderationApi.getAttachment };
@@ -40,6 +41,8 @@ const useDecision = <TVariables>(mutationFn: (variables: TVariables) => Promise<
       queryClient.setQueryData(moderationKeys.report(report.id), report);
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'queue'] });
       void queryClient.invalidateQueries({ queryKey: ['reports'] });
+      void queryClient.invalidateQueries({ queryKey: ['signals'] });
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'candidates'] });
     },
   });
 };
@@ -52,3 +55,12 @@ export const useRejectReport = (id: string) =>
 
 export const useRequestEdit = (id: string) =>
   useDecision((body: DecisionBody) => moderationApi.requestEdit(id, body));
+
+export const useSignalCandidates = (id: string) =>
+  useQuery({ queryKey: moderationKeys.candidates(id), queryFn: () => moderationApi.getSignalCandidates(id) });
+
+export const useMoveReport = (id: string) =>
+  useDecision((signalId: string | null) => moderationApi.move(id, signalId));
+
+export const useUnpublishReport = (id: string) =>
+  useDecision((body: DecisionBody) => moderationApi.unpublish(id, body));

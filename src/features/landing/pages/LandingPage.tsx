@@ -35,6 +35,9 @@ export default function LandingPage() {
           <ButtonLink to={paths.login} variant="secondary" size="lg">
             {t('landing.signIn')}
           </ButtonLink>
+          <ButtonLink to={paths.explore} variant="ghost" size="lg">
+            {t('landing.explore')}
+          </ButtonLink>
         </div>
         <p className="mt-6 text-sm text-subtle">{t('landing.hero.note')}</p>
       </main>

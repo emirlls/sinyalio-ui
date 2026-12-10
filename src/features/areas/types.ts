@@ -7,6 +7,14 @@ export const AreaType = {
 } as const;
 export type AreaType = (typeof AreaType)[keyof typeof AreaType];
 
+/** The box an area's boundary spans, in degrees. */
+export interface AreaBounds {
+  west: number;
+  south: number;
+  east: number;
+  north: number;
+}
+
 export interface Area {
   id: string;
   parentId: string | null;
@@ -17,6 +25,8 @@ export interface Area {
   /** A point inside the area, where a map centres on it; null for an area without one. */
   latitude: number | null;
   longitude: number | null;
+  /** The box the boundary spans; a province's centre can be far from its city, so maps show an area by this. */
+  bounds: AreaBounds | null;
 }
 
 /** The areas a point lies in; a level is null outside every area of it. */

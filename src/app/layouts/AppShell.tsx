@@ -7,9 +7,11 @@ import {
   useConfigurationFollowsToken,
   useCurrentUser,
   useCurrentUserName,
+  useIsAuthenticated,
   useLogout,
 } from '@/features/auth/queries';
-import { paths } from '@/shared/config/paths';
+import { loginWithReturn, paths } from '@/shared/config/paths';
+import { ButtonLink } from '@/shared/ui/Button';
 import { cn } from '@/shared/lib/cn';
 import { Brand } from '@/shared/ui/Brand';
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from '@/shared/ui/Menu';
@@ -87,7 +89,25 @@ function UserMenu({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+/** In place of the account menu for guests on the open pages; both come back to the page after signing in. */
+function GuestActions({ onNavigate }: { onNavigate?: () => void }) {
+  const { t } = useTranslation();
+  const location = useLocation();
+  const here = location.pathname + location.search;
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      <ButtonLink to={loginWithReturn(here)} variant="secondary" size="sm" onClick={onNavigate}>
+        {t('auth.signIn')}
+      </ButtonLink>
+      <ButtonLink to={loginWithReturn(here, 'register')} size="sm" onClick={onNavigate}>
+        {t('auth.createAccount')}
+      </ButtonLink>
+    </div>
+  );
+}
+
 function SidebarContent({ sections, onNavigate }: { sections: NavSection[]; onNavigate?: () => void }) {
+  const authenticated = useIsAuthenticated();
   return (
     <div className="relative flex h-full flex-col">
       <div
@@ -107,7 +127,7 @@ function SidebarContent({ sections, onNavigate }: { sections: NavSection[]; onNa
           <LanguageSwitch />
           <ThemeToggle />
         </div>
-        <UserMenu onNavigate={onNavigate} />
+        {authenticated ? <UserMenu onNavigate={onNavigate} /> : <GuestActions onNavigate={onNavigate} />}
       </div>
     </div>
   );

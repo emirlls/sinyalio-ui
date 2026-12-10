@@ -1,6 +1,13 @@
 import { api, SINYALIO_API } from '@/shared/api/http';
 import type { PagedRequest, PagedResult } from '@/shared/api/types';
-import type { ApproveReport, DecisionBody, ModerationQueueItem, ModerationReport } from './types';
+import type { ListResult } from '@/shared/api/types';
+import type {
+  ApproveReport,
+  DecisionBody,
+  ModerationQueueItem,
+  ModerationReport,
+  SignalCandidate,
+} from './types';
 
 const base = `${SINYALIO_API}/moderation`;
 
@@ -20,6 +27,14 @@ export const moderationApi = {
     api.post<ModerationReport>(`${base}/reports/${id}/approve`, body),
   reject: (id: string, body: DecisionBody) =>
     api.post<ModerationReport>(`${base}/reports/${id}/reject`, body),
+  /** Published signals of the report's category near its exact place, nearest first. */
+  getSignalCandidates: (id: string) =>
+    api.get<ListResult<SignalCandidate>>(`${base}/reports/${id}/signal-candidates`),
+  /** Moves a published report to another signal, or to a new one (null). */
+  move: (id: string, signalId: string | null) =>
+    api.post<ModerationReport>(`${base}/reports/${id}/move`, { signalId }),
+  unpublish: (id: string, body: DecisionBody) =>
+    api.post<ModerationReport>(`${base}/reports/${id}/unpublish`, body),
   /** Hands the report back to its owner as a draft. */
   requestEdit: (id: string, body: DecisionBody) =>
     api.post<ModerationReport>(`${base}/reports/${id}/request-edit`, body),

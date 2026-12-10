@@ -1,4 +1,5 @@
 import type { ModerationReason, MyReport, ReportVisibility } from '@/features/reports/types';
+import type { SignalSummary } from '@/features/signals/types';
 
 /** Sinyalio.Enums.ModerationCaseStatus: one submission of a report on its way through moderation. */
 export const ModerationCaseStatus = { Open: 0, Resolved: 1, Cancelled: 2 } as const;
@@ -35,6 +36,8 @@ export interface ModerationCase {
 export interface ModerationReport extends MyReport {
   ownerId: string;
   ownerUserName: string | null;
+  /** The signal the published report counts towards. */
+  signalId: string | null;
   cases: ModerationCase[];
 }
 
@@ -43,9 +46,16 @@ export interface ApproveReport {
   categoryId: string | null;
   subCategoryId: string | null;
   note: string | null;
+  /** The signal to join; null starts a new one. */
+  signalId: string | null;
 }
 
 export interface DecisionBody {
   reason: ModerationReason;
   note: string | null;
+}
+
+/** A signal a report could join, and how far it is from the report's exact place. */
+export interface SignalCandidate extends SignalSummary {
+  distanceMeters: number;
 }

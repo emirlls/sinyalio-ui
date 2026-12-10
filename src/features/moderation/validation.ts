@@ -2,7 +2,8 @@ import type { TFunction } from 'i18next';
 import { z } from 'zod';
 import { MODERATION_NOTE_MAX_LENGTH, ModerationReason } from '@/features/reports/types';
 
-export type DecisionKind = 'reject' | 'requestEdit';
+/** Rejecting and unpublishing need a note only for the reason "other"; asking for changes always does. */
+export type DecisionKind = 'reject' | 'requestEdit' | 'unpublish';
 
 /**
  * A rejection or request for changes; mirrors ModerationManager: asking for changes always needs a note, and so
@@ -18,7 +19,7 @@ export const decisionSchema = (t: TFunction, kind: DecisionKind) =>
     })
     .refine(
       (value) =>
-        (kind === 'reject' && value.reason !== ModerationReason.Other) || value.note.trim().length > 0,
+        (kind !== 'requestEdit' && value.reason !== ModerationReason.Other) || value.note.trim().length > 0,
       {
         path: ['note'],
         message: t('moderation.validation.noteRequired'),

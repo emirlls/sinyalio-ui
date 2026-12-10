@@ -6,7 +6,7 @@ import { AppShell } from '../layouts/AppShell';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { RootLayout } from '../layouts/RootLayout';
 import { NotFoundPage, RouteErrorPage } from '../pages/StatusPages';
-import { GuestOnly, RequireAuth, RequirePermission } from './guards';
+import { GuestOnly, OptionalAuth, RequireAuth, RequirePermission } from './guards';
 
 /** Code-split page: each route downloads its own chunk on first visit. */
 const page = (load: () => Promise<{ default: ComponentType }>) => {
@@ -39,6 +39,23 @@ export const router = createBrowserRouter([
               {
                 path: '/reset-password',
                 element: page(() => import('@/features/auth/pages/ResetPasswordPage')),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        // Open to everyone, inside the app's shell: guests get a sign-in in place of the account menu.
+        element: <OptionalAuth />,
+        children: [
+          {
+            element: <AppShell />,
+            errorElement: <RouteErrorPage />,
+            children: [
+              { path: '/explore', element: page(() => import('@/features/signals/pages/ExplorePage')) },
+              {
+                path: '/signals/:id',
+                element: page(() => import('@/features/signals/pages/SignalDetailPage')),
               },
             ],
           },

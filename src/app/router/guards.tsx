@@ -37,6 +37,17 @@ export function RequireAuth({ children }: { children?: ReactNode }) {
   return children ?? <Outlet />;
 }
 
+/**
+ * Pages open to everyone (explore, a signal): guests see them at once; a signed-in user's permissions are loaded
+ * first, so the shell shows the right navigation.
+ */
+export function OptionalAuth() {
+  const authenticated = useIsAuthenticated();
+  const configuration = useApplicationConfiguration();
+  if (authenticated && configuration.isPending) return <FullScreenLoader />;
+  return <Outlet />;
+}
+
 /** Login/register: signed-in users go straight to where they were heading. */
 export function GuestOnly() {
   const authenticated = useIsAuthenticated();

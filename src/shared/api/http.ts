@@ -18,6 +18,8 @@ interface RetriableRequestConfig extends InternalAxiosRequestConfig {
 export const http = axios.create({
   baseURL: env.apiBaseUrl,
   timeout: 30_000,
+  // Lists go as repeated keys (statuses=0&statuses=1), which ASP.NET Core binds; axios' default `statuses[]` it does not.
+  paramsSerializer: { indexes: null },
   headers: {
     Accept: 'application/json',
     'X-Requested-With': 'XMLHttpRequest',

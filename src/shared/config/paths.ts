@@ -10,10 +10,12 @@ export const paths = {
   newReport: '/reports/new',
   myReports: '/reports',
   moderation: '/moderation',
+  explore: '/explore',
 } as const;
 
 export const reportPath = (id: string) => `/reports/${id}`;
 export const editReportPath = (id: string) => `/reports/${id}/edit`;
+export const signalPath = (id: string) => `/signals/${id}`;
 export const moderationReportPath = (id: string) => `/moderation/${id}`;
 
 /** Builds /login?returnUrl=… so the user comes back to where they were. */

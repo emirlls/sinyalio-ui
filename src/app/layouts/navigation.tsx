@@ -1,7 +1,7 @@
-import { ClipboardList, House, MapPinPlus, Settings, ShieldCheck } from 'lucide-react';
+import { ClipboardList, House, Map as MapIcon, MapPinPlus, Settings, ShieldCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { usePermissions } from '@/features/auth/queries';
+import { useIsAuthenticated, usePermissions } from '@/features/auth/queries';
 import { paths } from '@/shared/config/paths';
 import { ModerationPermissions, ReportPermissions } from '@/shared/domain/permissions';
 
@@ -27,8 +27,13 @@ export interface NavSection {
 export function useNavigation(): NavSection[] {
   const { t } = useTranslation();
   const { hasAll } = usePermissions();
+  const authenticated = useIsAuthenticated();
+  const explore: NavEntry = { to: paths.explore, label: t('nav.explore'), icon: <MapIcon />, mobile: true };
+  if (!authenticated) return [{ key: 'main', items: [explore] }];
+
   const main: NavEntry[] = [
     { to: paths.home, label: t('nav.home'), icon: <House />, end: true, mobile: true },
+    explore,
   ];
   if (hasAll(ReportPermissions.Manage)) {
     main.push({ to: paths.newReport, label: t('nav.newReport'), icon: <MapPinPlus />, mobile: true });

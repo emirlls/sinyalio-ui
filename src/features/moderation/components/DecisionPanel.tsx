@@ -13,12 +13,19 @@ import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { Field, Select, Textarea } from '@/shared/ui/Form';
 import { Segmented } from '@/shared/ui/Segmented';
-import { useApproveReport, useRejectReport, useRequestEdit } from '../queries';
+import {
+  useApproveReport,
+  useMoveReport,
+  useRejectReport,
+  useRequestEdit,
+  useUnpublishReport,
+} from '../queries';
 import type { ModerationReport } from '../types';
 import { decisionSchema, type DecisionKind, type DecisionValues } from '../validation';
 import { CategoryFields, type CategoryChoice } from './CategoryFields';
+import { SignalChoice } from './SignalChoice';
 
-type Kind = 'approve' | DecisionKind;
+type Kind = 'approve' | Exclude<DecisionKind, 'unpublish'>;
 
 /** Approve (optionally into another category), reject, or send back to the owner; then back to the queue. */
 export function DecisionPanel({ report }: { report: ModerationReport }) {
@@ -60,6 +67,56 @@ export function DecisionPanel({ report }: { report: ModerationReport }) {
   );
 }
 
+/** A published report: move it to another signal, or take it off the public map. */
+export function PublishedPanel({ report }: { report: ModerationReport }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [kind, setKind] = useState<'move' | 'unpublish'>('move');
+  const [signalId, setSignalId] = useState<string | null>(null);
+  const move = useMoveReport(report.id);
+
+  return (
+    <Card>
+      <CardHeader title={t('moderation.publishedTitle')} />
+      <CardContent className="space-y-5">
+        <Segmented
+          value={kind}
+          onChange={setKind}
+          ariaLabel={t('moderation.publishedTitle')}
+          className="flex w-full [&>button]:flex-1"
+          options={[
+            { value: 'move', label: t('moderation.move') },
+            { value: 'unpublish', label: t('moderation.unpublish') },
+          ]}
+        />
+        {kind === 'move' ? (
+          <form
+            className="space-y-4"
+            onSubmit={(event) => {
+              event.preventDefault();
+              move.mutate(signalId, { onSuccess: () => toast.success(t('moderation.moved')) });
+            }}
+          >
+            <SignalChoice reportId={report.id} value={signalId} onChange={setSignalId} />
+            <Button type="submit" variant="secondary" className="w-full" loading={move.isPending}>
+              {t('moderation.move')}
+            </Button>
+          </form>
+        ) : (
+          <ReasonForm
+            kind="unpublish"
+            report={report}
+            onDone={() => {
+              toast.success(t('moderation.unpublished'));
+              navigate(paths.moderation);
+            }}
+          />
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 function ApproveForm({ report, onDone }: { report: ModerationReport; onDone: () => void }) {
   const { t } = useTranslation();
   const approve = useApproveReport(report.id);
@@ -68,8 +125,9 @@ function ApproveForm({ report, onDone }: { report: ModerationReport; onDone: () 
     subCategoryId: report.subCategoryId ?? '',
   });
   const [note, setNote] = useState('');
-  const changed =
-    category.categoryId !== report.categoryId || category.subCategoryId !== (report.subCategoryId ?? '');
+  const [signalId, setSignalId] = useState<string | null>(null);
+  const recategorized = category.categoryId !== report.categoryId;
+  const changed = recategorized || category.subCategoryId !== (report.subCategoryId ?? '');
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -78,6 +136,8 @@ function ApproveForm({ report, onDone }: { report: ModerationReport; onDone: () 
         categoryId: changed ? category.categoryId : null,
         subCategoryId: changed ? category.subCategoryId || null : null,
         note: note.trim() || null,
+        // Candidates are of the reporter's category; a report moved to another one starts its own signal.
+        signalId: recategorized ? null : signalId,
       },
       { onSuccess: onDone },
     );
@@ -86,6 +146,7 @@ function ApproveForm({ report, onDone }: { report: ModerationReport; onDone: () 
   return (
     <form className="space-y-4" onSubmit={submit}>
       <CategoryFields value={category} onChange={setCategory} />
+      {!recategorized && <SignalChoice reportId={report.id} value={signalId} onChange={setSignalId} />}
       <Field label={t('moderation.note')} hint={t('moderation.noteHint')} optional>
         <Textarea
           rows={3}
@@ -101,6 +162,7 @@ function ApproveForm({ report, onDone }: { report: ModerationReport; onDone: () 
   );
 }
 
+/** Reject, ask for changes or unpublish: a reason and a note the owner sees. */
 function ReasonForm({
   kind,
   report,
@@ -114,7 +176,10 @@ function ReasonForm({
   const confirm = useConfirm();
   const reject = useRejectReport(report.id);
   const requestEdit = useRequestEdit(report.id);
-  const mutation = kind === 'reject' ? reject : requestEdit;
+  const unpublish = useUnpublishReport(report.id);
+  const mutation = kind === 'reject' ? reject : kind === 'unpublish' ? unpublish : requestEdit;
+  const destructive = kind !== 'requestEdit';
+  const label = t(`moderation.${kind}`);
   const {
     register,
     handleSubmit,
@@ -122,17 +187,17 @@ function ReasonForm({
   } = useForm<DecisionValues>({
     resolver: zodResolver(decisionSchema(t, kind)),
     defaultValues: {
-      reason: kind === 'reject' ? ModerationReason.Spam : ModerationReason.InsufficientDetail,
+      reason: kind === 'requestEdit' ? ModerationReason.InsufficientDetail : ModerationReason.Spam,
       note: '',
     },
   });
 
   const submit = async (values: DecisionValues) => {
-    if (kind === 'reject') {
+    if (destructive) {
       const ok = await confirm({
-        title: t('moderation.reject'),
+        title: label,
         description: report.title,
-        confirmLabel: t('moderation.reject'),
+        confirmLabel: label,
         tone: 'danger',
       });
       if (!ok) return;
@@ -157,11 +222,10 @@ function ReasonForm({
       <Button
         type="submit"
         className="w-full"
-        variant={kind === 'reject' ? 'danger' : 'secondary'}
+        variant={destructive ? 'danger' : 'secondary'}
         loading={mutation.isPending}
       >
-        {!mutation.isPending && (kind === 'reject' ? <X /> : <CornerUpLeft />)}{' '}
-        {kind === 'reject' ? t('moderation.reject') : t('moderation.requestEdit')}
+        {!mutation.isPending && (destructive ? <X /> : <CornerUpLeft />)} {label}
       </Button>
     </form>
   );
