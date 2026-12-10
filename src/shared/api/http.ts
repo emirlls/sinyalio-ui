@@ -94,4 +94,4 @@ export const api = {
 };
 
 /** Route prefix of the Sinyalio controllers (SinyalioRemoteServiceConsts.RoutePrefix). */
-export const CAREER_PILOT = '/api/sinyalio';
+export const SINYALIO_API = '/api/app';

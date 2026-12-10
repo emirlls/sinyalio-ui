@@ -38,6 +38,11 @@ export default function LandingPage() {
         </div>
         <p className="mt-6 text-sm text-subtle">{t('landing.hero.note')}</p>
       </main>
+      <footer className="px-4 py-6 text-center text-xs text-subtle">
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="hover:underline">
+          {t('landing.osmAttribution')}
+        </a>
+      </footer>
     </div>
   );
 }
