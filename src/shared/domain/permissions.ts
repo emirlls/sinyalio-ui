@@ -1,0 +1,17 @@
+/**
+ * Permission names defined by the API (Sinyalio.Domain.Shared/Permissions, plus the ABP modules'). The granted set
+ * comes from /api/abp/application-configuration (auth.grantedPolicies). The API enforces them on every endpoint;
+ * the UI uses them to hide what the user cannot do.
+ */
+export const name = <const G extends string, const T extends string>(group: G, type: T) =>
+  `Sinyalio.${group}.${type}` as const;
+
+/** Platform administration through ABP's identity module; granted to the seeded admin only. */
+export const IdentityPermissions = {
+  Users: 'AbpIdentity.Users',
+  Roles: 'AbpIdentity.Roles',
+} as const;
+
+type ValuesOf<T> = T[keyof T];
+
+export type PermissionName = ValuesOf<typeof IdentityPermissions>;

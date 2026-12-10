@@ -1,0 +1,275 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Sinyalio tokens. Cool paper and navy ink rather than neutral greys; cobalt for actions, runway amber for the
+ * single highlight that marks "where you are" on a route (current stage, best match). Status colours stay quiet.
+ */
+:root {
+  --background: #f3f5fa;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --surface-3: #e2e7f2;
+  --border: #dde3ef;
+  --border-strong: #c5cee0;
+  --foreground: #12203a;
+  --muted: #56637d;
+  --subtle: #8792a8;
+  --primary: #2743d6;
+  --primary-hover: #1f37b5;
+  --primary-foreground: #ffffff;
+  --primary-soft: rgba(39, 67, 214, 0.09);
+  --accent: #e09a1f;
+  --accent-soft: rgba(224, 154, 31, 0.14);
+  --success: #0f8a6e;
+  --success-soft: rgba(15, 138, 110, 0.11);
+  --danger: #c8364b;
+  --danger-soft: rgba(200, 54, 75, 0.1);
+  --warning: #b86e08;
+  --warning-soft: rgba(184, 110, 8, 0.12);
+  --info: #2f7fb8;
+  --info-soft: rgba(47, 127, 184, 0.11);
+  --ring: rgba(39, 67, 214, 0.4);
+  --shadow-color: 222 45% 25%;
+  --route: #2743d6;
+  --card-highlight: rgba(255, 255, 255, 0.7);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0a1222;
+  --surface: #101a2e;
+  --surface-2: #16223a;
+  --surface-3: #1e2c48;
+  --border: #1f2c45;
+  --border-strong: #2d3d5c;
+  --foreground: #e6ebf5;
+  --muted: #98a5bf;
+  --subtle: #6b7894;
+  --primary: #6d86ff;
+  --primary-hover: #8a9eff;
+  --primary-foreground: #0a1222;
+  --primary-soft: rgba(109, 134, 255, 0.14);
+  --accent: #f4b43c;
+  --accent-soft: rgba(244, 180, 60, 0.15);
+  --success: #34c39b;
+  --success-soft: rgba(52, 195, 155, 0.13);
+  --danger: #f06b7e;
+  --danger-soft: rgba(240, 107, 126, 0.14);
+  --warning: #f0a53a;
+  --warning-soft: rgba(240, 165, 58, 0.14);
+  --info: #5fb0e8;
+  --info-soft: rgba(95, 176, 232, 0.14);
+  --ring: rgba(109, 134, 255, 0.5);
+  --shadow-color: 222 70% 3%;
+  --route: #6d86ff;
+  --card-highlight: rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, sans-serif;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-ring: var(--ring);
+
+  --shadow-card:
+    inset 0 1px 0 var(--card-highlight), 0 1px 2px hsl(var(--shadow-color) / 0.05),
+    0 8px 24px -10px hsl(var(--shadow-color) / 0.14);
+  --shadow-pop: 0 16px 48px -12px hsl(var(--shadow-color) / 0.35);
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-scale-in: scale-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up: slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-draw-route: draw-route 1400ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-rise: rise 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-tick-in: tick-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-drawer-in: drawer-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-grow-x: grow-x 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+  }
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes tick-in {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+  }
+  @keyframes drawer-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  /* The hero's match pass floats a few pixels, like an instrument needle at rest. */
+  @keyframes drift {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes draw-route {
+    from {
+      stroke-dashoffset: var(--route-length, 1000);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    min-height: 100dvh;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--primary-soft);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Faint chart grid behind the auth hero, as on a navigation chart. */
+@utility chart-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--route) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--route) 9%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Landing backdrop: the chart grid fading out from the hero, with a cobalt horizon behind it. */
+@utility landing-horizon {
+  background:
+    radial-gradient(
+      70% 60% at 75% 10%,
+      color-mix(in oklab, var(--primary) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(40% 40% at 10% 90%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%);
+}
+
+/*
+ * Page entrance: the blocks of a page rise in one after another, once, when the route changes. Only the first
+ * blocks are delayed, so long pages never wait. "backwards" fill keeps no transform on the element afterwards
+ * (a lingering transform would trap fixed-position children such as dialogs).
+ */
+@layer components {
+  .stagger-in > * > * {
+    animation: rise 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .stagger-in > * > :nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .stagger-in > * > :nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .stagger-in > * > :nth-child(4) {
+    animation-delay: 150ms;
+  }
+  .stagger-in > * > :nth-child(n + 5) {
+    animation-delay: 200ms;
+  }
+}
