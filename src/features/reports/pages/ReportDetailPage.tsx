@@ -1,12 +1,9 @@
 import { Pencil, Send, Trash2, Undo2 } from 'lucide-react';
-import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { toast } from 'sonner';
-import { useCategories } from '@/features/categories/queries';
 import { editReportPath, paths } from '@/shared/config/paths';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
-import { formatDateTime } from '@/shared/lib/datetime';
 import { MapView } from '@/shared/map/MapView';
 import { Button, ButtonLink } from '@/shared/ui/Button';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
@@ -14,9 +11,11 @@ import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { PageLoader } from '@/shared/ui/Spinner';
 import { ErrorState, PageHeader } from '@/shared/ui/States';
 import { AttachmentList } from '../components/AttachmentList';
+import { ModerationNotice } from '../components/ModerationNotice';
+import { ReportFacts } from '../components/ReportFacts';
 import { ReportStatusBadge } from '../components/ReportStatusBadge';
 import { useDeleteReport, useMyReport, useSubmitReport, useWithdrawReport } from '../queries';
-import { ReportStatus, ReportVisibility, type MyReport } from '../types';
+import { ModerationStatus, ReportStatus, type MyReport } from '../types';
 
 export default function ReportDetailPage() {
   const { t } = useTranslation();
@@ -41,7 +40,8 @@ function ReportDetail({ report }: { report: MyReport }) {
         back={{ to: paths.myReports, label: t('reports.back') }}
         actions={<ReportActions report={report} />}
       />
-      {isDraft && (
+      <ModerationNotice report={report} />
+      {isDraft && report.moderationStatus !== ModerationStatus.ChangesRequested && (
         <p className="mb-6 rounded-xl border border-info/25 bg-info-soft px-4 py-3 text-sm text-info">
           {t('reports.draftNotice')}
         </p>
@@ -69,38 +69,6 @@ function ReportDetail({ report }: { report: MyReport }) {
         </Card>
       </div>
     </>
-  );
-}
-
-function ReportFacts({ report }: { report: MyReport }) {
-  const { t } = useTranslation();
-  const categories = useCategories();
-  const category = categories.data?.find((c) => c.id === report.categoryId);
-  const subCategory = category?.children.find((c) => c.id === report.subCategoryId);
-
-  const facts: [string, ReactNode][] = [
-    [t('reports.category'), [category?.displayName, subCategory?.displayName].filter(Boolean).join(' · ')],
-    [t('reports.observed'), formatDateTime(report.observedAt)],
-    [
-      t('reports.visibility'),
-      report.visibility === ReportVisibility.Public
-        ? t('reports.visibilityPublic')
-        : t('reports.visibilityPrivate'),
-    ],
-    [t('reports.created'), formatDateTime(report.creationTime)],
-  ];
-  if (report.submittedAt) facts.push([t('reports.submittedAt'), formatDateTime(report.submittedAt)]);
-  if (report.withdrawnAt) facts.push([t('reports.progress.withdrawn'), formatDateTime(report.withdrawnAt)]);
-
-  return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-      {facts.map(([label, value]) => (
-        <div key={label} className="contents">
-          <dt className="text-muted">{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 

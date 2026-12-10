@@ -8,7 +8,8 @@ export const reportKeys = {
   all: ['reports'] as const,
   mine: (page: number, status: ReportStatus | null) => ['reports', 'mine', page, status] as const,
   detail: (id: string) => ['reports', 'detail', id] as const,
-  attachment: (id: string, attachmentId: string) => ['reports', 'attachment', id, attachmentId] as const,
+  attachment: (scope: string, id: string, attachmentId: string) =>
+    ['reports', 'attachment', scope, id, attachmentId] as const,
 };
 
 export const useMyReports = (page: number, status: ReportStatus | null) =>
@@ -64,11 +65,19 @@ export const useDeleteReport = () => {
   });
 };
 
+/** Where a report's photos are read from: the owner and moderators each have their own endpoint. */
+export interface PhotoSource {
+  scope: string;
+  load: (reportId: string, attachmentId: string) => Promise<Blob>;
+}
+
+export const ownerPhotos: PhotoSource = { scope: 'owner', load: reportsApi.getAttachment };
+
 /** An object URL for a stored photo, revoked when it is no longer shown. */
-export const useAttachmentUrl = (id: string, attachmentId: string) => {
+export const useAttachmentUrl = (id: string, attachmentId: string, source: PhotoSource = ownerPhotos) => {
   const blob = useQuery({
-    queryKey: reportKeys.attachment(id, attachmentId),
-    queryFn: () => reportsApi.getAttachment(id, attachmentId),
+    queryKey: reportKeys.attachment(source.scope, id, attachmentId),
+    queryFn: () => source.load(id, attachmentId),
     staleTime: Infinity,
   });
   const [url, setUrl] = useState<string | null>(null);

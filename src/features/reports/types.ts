@@ -23,6 +23,22 @@ export const ReportVisibility = {
 } as const;
 export type ReportVisibility = (typeof ReportVisibility)[keyof typeof ReportVisibility];
 
+/** Sinyalio.Enums.ModerationReason: why a moderator rejected a report or sent it back; shown to its owner. */
+export const ModerationReason = {
+  Spam: 0,
+  PersonalData: 1,
+  Offensive: 2,
+  Duplicate: 3,
+  WrongCategory: 4,
+  InsufficientDetail: 5,
+  OutOfScope: 6,
+  Other: 7,
+} as const;
+export type ModerationReason = (typeof ModerationReason)[keyof typeof ModerationReason];
+
+/** ModerationConstants.NoteMaxLength. */
+export const MODERATION_NOTE_MAX_LENGTH = 1000;
+
 export interface GeoPoint {
   latitude: number;
   longitude: number;
@@ -47,6 +63,10 @@ export interface MyReport extends GeoPoint {
   visibility: ReportVisibility;
   status: ReportStatus;
   moderationStatus: ModerationStatus;
+  /** Why the last decision went against the report. */
+  moderationReason: ModerationReason | null;
+  /** The moderator's note with the last decision. */
+  moderationNote: string | null;
   areaId: string;
   /** e.g. "Caferağa Mahallesi, Kadıköy, İstanbul". */
   areaPath: string;

@@ -4,13 +4,25 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Button } from '@/shared/ui/Button';
 import { Skeleton } from '@/shared/ui/States';
-import { useAddAttachment, useAttachmentUrl, useDeleteAttachment } from '../queries';
+import {
+  ownerPhotos,
+  useAddAttachment,
+  useAttachmentUrl,
+  useDeleteAttachment,
+  type PhotoSource,
+} from '../queries';
 import { ACCEPTED_IMAGE_TYPES, ReportLimits, type MyReport } from '../types';
 
 const MEGABYTE = 1024 * 1024;
 
+interface AttachmentListProps {
+  report: MyReport;
+  editable: boolean;
+  source?: PhotoSource;
+}
+
 /** The report's photos; on a draft the owner adds and removes them. */
-export function AttachmentList({ report, editable }: { report: MyReport; editable: boolean }) {
+export function AttachmentList({ report, editable, source = ownerPhotos }: AttachmentListProps) {
   const { t } = useTranslation();
   const input = useRef<HTMLInputElement>(null);
   const add = useAddAttachment(report.id);
@@ -40,6 +52,7 @@ export function AttachmentList({ report, editable }: { report: MyReport; editabl
             <AttachmentImage
               reportId={report.id}
               attachmentId={attachment.id}
+              source={source}
               alt={t('reports.photoAlt', { index: index + 1 })}
             />
             {editable && (
@@ -97,12 +110,14 @@ function AttachmentImage({
   reportId,
   attachmentId,
   alt,
+  source,
 }: {
   reportId: string;
   attachmentId: string;
   alt: string;
+  source: PhotoSource;
 }) {
-  const { url } = useAttachmentUrl(reportId, attachmentId);
+  const { url } = useAttachmentUrl(reportId, attachmentId, source);
   if (!url) return <Skeleton className="size-full rounded-none" />;
   return <img src={url} alt={alt} className="size-full object-cover" />;
 }

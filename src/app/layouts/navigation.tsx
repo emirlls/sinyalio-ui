@@ -1,9 +1,9 @@
-import { ClipboardList, House, MapPinPlus, Settings } from 'lucide-react';
+import { ClipboardList, House, MapPinPlus, Settings, ShieldCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePermissions } from '@/features/auth/queries';
 import { paths } from '@/shared/config/paths';
-import { ReportPermissions } from '@/shared/domain/permissions';
+import { ModerationPermissions, ReportPermissions } from '@/shared/domain/permissions';
 
 export interface NavEntry {
   to: string;
@@ -42,6 +42,9 @@ export function useNavigation(): NavSection[] {
       end: true,
       mobile: true,
     });
+  }
+  if (hasAll(ModerationPermissions.Default)) {
+    main.push({ to: paths.moderation, label: t('nav.moderation'), icon: <ShieldCheck /> });
   }
   return [
     { key: 'main', items: main },

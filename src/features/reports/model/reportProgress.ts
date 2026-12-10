@@ -12,7 +12,12 @@ export const reportProgress = ({
   status,
   moderationStatus,
 }: Pick<MyReport, 'status' | 'moderationStatus'>): { key: ReportProgressKey; tone: BadgeTone } => {
-  if (status === ReportStatus.Draft) return { key: 'draft', tone: 'neutral' };
+  if (status === ReportStatus.Draft) {
+    // A draft sent back by a moderator waits for the owner's changes.
+    return moderationStatus === ModerationStatus.ChangesRequested
+      ? { key: 'changesRequested', tone: 'warning' }
+      : { key: 'draft', tone: 'neutral' };
+  }
   if (status === ReportStatus.Withdrawn) return { key: 'withdrawn', tone: 'outline' };
   switch (moderationStatus) {
     case ModerationStatus.Approved:

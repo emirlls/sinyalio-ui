@@ -1,0 +1,51 @@
+import type { ModerationReason, MyReport, ReportVisibility } from '@/features/reports/types';
+
+/** Sinyalio.Enums.ModerationCaseStatus: one submission of a report on its way through moderation. */
+export const ModerationCaseStatus = { Open: 0, Resolved: 1, Cancelled: 2 } as const;
+export type ModerationCaseStatus = (typeof ModerationCaseStatus)[keyof typeof ModerationCaseStatus];
+
+/** Sinyalio.Enums.ModerationDecision. */
+export const ModerationDecision = { Approved: 0, Rejected: 1, ChangesRequested: 2 } as const;
+export type ModerationDecision = (typeof ModerationDecision)[keyof typeof ModerationDecision];
+
+export interface ModerationQueueItem {
+  id: string;
+  title: string;
+  categoryId: string;
+  subCategoryId: string | null;
+  areaPath: string;
+  visibility: ReportVisibility;
+  observedAt: string;
+  submittedAt: string;
+  attachmentCount: number;
+}
+
+export interface ModerationCase {
+  id: string;
+  status: ModerationCaseStatus;
+  decision: ModerationDecision | null;
+  reason: ModerationReason | null;
+  note: string | null;
+  creationTime: string;
+  resolvedAt: string | null;
+  resolvedByUserName: string | null;
+}
+
+/** A report as a moderator reviews it: the exact place, its owner and every submission's outcome (newest first). */
+export interface ModerationReport extends MyReport {
+  ownerId: string;
+  ownerUserName: string | null;
+  cases: ModerationCase[];
+}
+
+export interface ApproveReport {
+  /** A corrected category; null keeps the reporter's. */
+  categoryId: string | null;
+  subCategoryId: string | null;
+  note: string | null;
+}
+
+export interface DecisionBody {
+  reason: ModerationReason;
+  note: string | null;
+}

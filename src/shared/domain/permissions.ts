@@ -18,6 +18,15 @@ export const ReportPermissions = {
   Manage: name('Reports', 'Manage'),
 } as const;
 
+/** The moderation queue and decisions on reports (granted to moderators). */
+export const ModerationPermissions = {
+  Default: name('Moderation', 'Default'),
+  Manage: name('Moderation', 'Manage'),
+} as const;
+
 type ValuesOf<T> = T[keyof T];
 
-export type PermissionName = ValuesOf<typeof IdentityPermissions> | ValuesOf<typeof ReportPermissions>;
+export type PermissionName =
+  | ValuesOf<typeof IdentityPermissions>
+  | ValuesOf<typeof ReportPermissions>
+  | ValuesOf<typeof ModerationPermissions>;

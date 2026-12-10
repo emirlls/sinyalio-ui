@@ -1,6 +1,6 @@
 import { lazy, Suspense, type ComponentType } from 'react';
 import { createBrowserRouter } from 'react-router';
-import { ReportPermissions } from '@/shared/domain/permissions';
+import { ModerationPermissions, ReportPermissions } from '@/shared/domain/permissions';
 import { PageLoader } from '@/shared/ui/Spinner';
 import { AppShell } from '../layouts/AppShell';
 import { AuthLayout } from '../layouts/AuthLayout';
@@ -80,6 +80,19 @@ export const router = createBrowserRouter([
                   {
                     path: '/reports/:id/edit',
                     element: page(() => import('@/features/reports/pages/EditReportPage')),
+                  },
+                ],
+              },
+              {
+                element: <RequirePermission permission={ModerationPermissions.Default} />,
+                children: [
+                  {
+                    path: '/moderation',
+                    element: page(() => import('@/features/moderation/pages/ModerationQueuePage')),
+                  },
+                  {
+                    path: '/moderation/:id',
+                    element: page(() => import('@/features/moderation/pages/ModerationReportPage')),
                   },
                 ],
               },
