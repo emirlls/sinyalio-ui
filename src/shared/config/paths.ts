@@ -13,6 +13,16 @@ export const paths = {
   moderation: '/moderation',
   matching: '/matching',
   explore: '/explore',
+  organization: '/organization',
+  platformOrganizations: '/platform/organizations',
+} as const;
+
+/** The organization panel's pages. */
+export const organizationPaths = {
+  dashboard: '/organization',
+  signals: '/organization/signals',
+  areas: '/organization/areas',
+  members: '/organization/members',
 } as const;
 
 export const reportPath = (id: string) => `/reports/${id}`;

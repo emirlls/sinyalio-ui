@@ -32,9 +32,19 @@ export interface SignalSummary {
   lastObservedAt: string;
 }
 
+/** What an institution publicly said it is doing about a signal. */
+export interface InstitutionUpdate {
+  organizationName: string;
+  status: InstitutionStatus;
+  summary: string;
+  creationTime: string;
+}
+
 export interface Signal extends SignalSummary {
   summary: string | null;
   lastCalculatedAt: string | null;
+  /** Newest first. */
+  institutionUpdates: InstitutionUpdate[];
 }
 
 /** A public report under its signal: no owner, place or photos. */

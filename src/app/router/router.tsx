@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router';
 import {
   CategoryPermissions,
   ModerationPermissions,
+  OrganizationPermissions,
   ReportPermissions,
   SignalPermissions,
 } from '@/shared/domain/permissions';
@@ -133,6 +134,44 @@ export const router = createBrowserRouter([
                   {
                     path: '/matching',
                     element: page(() => import('@/features/categories/pages/MatchingSettingsPage')),
+                  },
+                ],
+              },
+              {
+                element: <RequirePermission permission={OrganizationPermissions.Default} />,
+                children: [
+                  {
+                    path: '/organization',
+                    element: page(() => import('@/features/organizations/pages/OrganizationLayout')),
+                    children: [
+                      {
+                        index: true,
+                        element: page(
+                          () => import('@/features/organizations/pages/OrganizationDashboardPage'),
+                        ),
+                      },
+                      {
+                        path: 'signals',
+                        element: page(() => import('@/features/organizations/pages/OrganizationSignalsPage')),
+                      },
+                      {
+                        path: 'areas',
+                        element: page(() => import('@/features/organizations/pages/OrganizationAreasPage')),
+                      },
+                      {
+                        path: 'members',
+                        element: page(() => import('@/features/organizations/pages/OrganizationMembersPage')),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                element: <RequirePermission permission={OrganizationPermissions.Provision} />,
+                children: [
+                  {
+                    path: '/platform/organizations',
+                    element: page(() => import('@/features/organizations/pages/PlatformOrganizationsPage')),
                   },
                 ],
               },

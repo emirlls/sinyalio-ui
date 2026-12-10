@@ -1,5 +1,7 @@
 import {
   Bell,
+  Building2,
+  Landmark,
   ClipboardList,
   House,
   Map as MapIcon,
@@ -11,10 +13,12 @@ import {
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useIsAuthenticated, usePermissions } from '@/features/auth/queries';
+import { useMyOrganizations } from '@/features/organizations/queries';
 import { paths } from '@/shared/config/paths';
 import {
   CategoryPermissions,
   ModerationPermissions,
+  OrganizationPermissions,
   ReportPermissions,
   SignalPermissions,
 } from '@/shared/domain/permissions';
@@ -42,6 +46,7 @@ export function useNavigation(): NavSection[] {
   const { t } = useTranslation();
   const { hasAll } = usePermissions();
   const authenticated = useIsAuthenticated();
+  const organizations = useMyOrganizations();
   const explore: NavEntry = { to: paths.explore, label: t('nav.explore'), icon: <MapIcon />, mobile: true };
   if (!authenticated) return [{ key: 'main', items: [explore] }];
 
@@ -70,6 +75,16 @@ export function useNavigation(): NavSection[] {
   }
   if (hasAll(CategoryPermissions.Default)) {
     main.push({ to: paths.matching, label: t('nav.matching'), icon: <SlidersHorizontal /> });
+  }
+  if (organizations.data?.length) {
+    main.push({ to: paths.organization, label: t('nav.organization'), icon: <Landmark /> });
+  }
+  if (hasAll(OrganizationPermissions.Provision)) {
+    main.push({
+      to: paths.platformOrganizations,
+      label: t('nav.platformOrganizations'),
+      icon: <Building2 />,
+    });
   }
   return [
     { key: 'main', items: main },
