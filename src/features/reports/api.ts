@@ -14,7 +14,7 @@ export const reportsApi = {
   get: (id: string) => api.get<MyReport>(`${base}/${id}`),
   create: (body: ReportSave) => api.post<MyReport>(base, body),
   update: (id: string, body: ReportSave) => api.put<MyReport>(`${base}/${id}`, body),
-  /** Deletes a draft; a submitted report is withdrawn instead. */
+  /** Deletes a draft; a submitted report is refused and can only be withdrawn. */
   delete: (id: string) => api.delete(`${base}/${id}`),
   submit: (id: string) => api.post<MyReport>(`${base}/${id}/submit`),
   withdraw: (id: string) => api.post<MyReport>(`${base}/${id}/withdraw`),
