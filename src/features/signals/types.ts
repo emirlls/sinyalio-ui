@@ -24,7 +24,10 @@ export interface SignalSummary {
   status: SignalStatus;
   institutionStatus: InstitutionStatus;
   reportCount: number;
+  /** Independent people still affected: reporters and those who said “me too”, less those who said it is fixed. */
   contributorCount: number;
+  confirmationCount: number;
+  resolvedVoteCount: number;
   firstObservedAt: string;
   lastObservedAt: string;
 }
@@ -49,6 +52,27 @@ export interface BoundsQuery {
   maxLatitude: number;
   maxLongitude: number;
 }
+
+/** Sinyalio.Enums.ConfirmationType: a person's answer from their own experience (spec §3.3). */
+export const ConfirmationType = { Experiencing: 0, Ongoing: 1, Resolved: 2, NotExperienced: 3 } as const;
+export type ConfirmationType = (typeof ConfirmationType)[keyof typeof ConfirmationType];
+
+/** The signed-in person's own part in a signal. */
+export interface MySignalParticipation {
+  confirmation: ConfirmationType | null;
+  confirmedObservedAt: string | null;
+  following: boolean;
+}
+
+export interface ConfirmSignal {
+  type: ConfirmationType;
+  comment: string | null;
+  /** Empty means now. */
+  observedAt: string | null;
+}
+
+/** SignalConstants.ConfirmationCommentMaxLength. */
+export const CONFIRMATION_COMMENT_MAX_LENGTH = 500;
 
 /** SignalOptions.MaxMapResults: the most signals one map request returns. */
 export const MAX_MAP_RESULTS = 500;

@@ -1,6 +1,14 @@
 import { api, SINYALIO_API } from '@/shared/api/http';
 import type { PagedRequest, PagedResult } from '@/shared/api/types';
-import type { BoundsQuery, PublicSignalReport, Signal, SignalStatus, SignalSummary } from './types';
+import type {
+  BoundsQuery,
+  ConfirmSignal,
+  MySignalParticipation,
+  PublicSignalReport,
+  Signal,
+  SignalStatus,
+  SignalSummary,
+} from './types';
 
 const base = `${SINYALIO_API}/signals`;
 
@@ -17,4 +25,14 @@ export const signalsApi = {
   get: (id: string) => api.get<Signal>(`${base}/${id}`),
   getReports: (id: string, params: PagedRequest) =>
     api.get<PagedResult<PublicSignalReport>>(`${base}/${id}/reports`, { params }),
+};
+
+/** The signed-in person's own part in a signal: their answer and whether they follow it. */
+export const participationApi = {
+  getMine: (id: string) => api.get<MySignalParticipation>(`${base}/${id}/me`),
+  confirm: (id: string, body: ConfirmSignal) =>
+    api.post<MySignalParticipation>(`${base}/${id}/confirmations`, body),
+  removeConfirmation: (id: string) => api.delete<void>(`${base}/${id}/confirmations/me`),
+  follow: (id: string) => api.post<void>(`${base}/${id}/follow`),
+  unfollow: (id: string) => api.delete<void>(`${base}/${id}/follow`),
 };

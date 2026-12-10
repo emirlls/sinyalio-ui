@@ -18,6 +18,12 @@ export const ReportPermissions = {
   Manage: name('Reports', 'Manage'),
 } as const;
 
+/** Following signals (Default) and confirming them from one's own experience (Participate); citizens get both. */
+export const SignalPermissions = {
+  Default: name('Signals', 'Default'),
+  Participate: name('Signals', 'Participate'),
+} as const;
+
 /** The moderation queue and decisions on reports (granted to moderators). */
 export const ModerationPermissions = {
   Default: name('Moderation', 'Default'),
@@ -29,4 +35,5 @@ type ValuesOf<T> = T[keyof T];
 export type PermissionName =
   | ValuesOf<typeof IdentityPermissions>
   | ValuesOf<typeof ReportPermissions>
+  | ValuesOf<typeof SignalPermissions>
   | ValuesOf<typeof ModerationPermissions>;

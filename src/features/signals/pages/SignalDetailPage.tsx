@@ -7,7 +7,7 @@ import { useIsAuthenticated } from '@/features/auth/queries';
 import { useCategories } from '@/features/categories/queries';
 import { DEFAULT_PAGE_SIZE } from '@/shared/api/types';
 import { loginWithReturn, paths } from '@/shared/config/paths';
-import { ReportPermissions } from '@/shared/domain/permissions';
+import { ReportPermissions, SignalPermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDate, formatDateTime } from '@/shared/lib/datetime';
 import { MapView } from '@/shared/map/MapView';
@@ -16,6 +16,7 @@ import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { Pagination } from '@/shared/ui/Pagination';
 import { PageLoader } from '@/shared/ui/Spinner';
 import { ErrorState, PageHeader } from '@/shared/ui/States';
+import { ParticipationCard } from '../components/ParticipationCard';
 import { SignalStatusBadge } from '../components/SignalStatusBadge';
 import { useSignal, useSignalReports } from '../queries';
 import type { Signal } from '../types';
@@ -60,7 +61,7 @@ function SignalDetail({ signal }: { signal: Signal }) {
               <SignalFacts signal={signal} />
             </CardContent>
           </Card>
-          <JoinCard />
+          <JoinCard signalId={signal.id} />
         </div>
       </div>
     </>
@@ -74,6 +75,8 @@ function SignalFacts({ signal }: { signal: Signal }) {
     [t('signals.facts.category'), categories.data?.find((c) => c.id === signal.categoryId)?.displayName],
     [t('signals.facts.reports'), signal.reportCount],
     [t('signals.facts.contributors'), signal.contributorCount],
+    [t('signals.facts.confirmations'), signal.confirmationCount],
+    [t('signals.facts.resolvedVotes'), signal.resolvedVoteCount],
     [t('signals.facts.firstSeen'), formatDateTime(signal.firstObservedAt)],
     [t('signals.facts.lastSeen'), formatDateTime(signal.lastObservedAt)],
   ];
@@ -135,19 +138,24 @@ function Timeline({ signal }: { signal: Signal }) {
   );
 }
 
-/** Guests are invited to join; people who can report get a shortcut to report it too. */
-function JoinCard() {
+/** Guests are invited to join; signed-in people answer, follow, and get a shortcut to report it too. */
+function JoinCard({ signalId }: { signalId: string }) {
   const { t } = useTranslation();
   const location = useLocation();
   const authenticated = useIsAuthenticated();
 
   if (authenticated) {
     return (
-      <Can permission={ReportPermissions.Manage}>
-        <ButtonLink to={paths.newReport} variant="secondary" className="w-full">
-          <MapPinPlus /> {t('signals.reportToo')}
-        </ButtonLink>
-      </Can>
+      <>
+        <Can permission={SignalPermissions.Default}>
+          <ParticipationCard signalId={signalId} />
+        </Can>
+        <Can permission={ReportPermissions.Manage}>
+          <ButtonLink to={paths.newReport} variant="secondary" className="w-full">
+            <MapPinPlus /> {t('signals.reportToo')}
+          </ButtonLink>
+        </Can>
+      </>
     );
   }
 

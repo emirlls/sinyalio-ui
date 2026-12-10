@@ -10,6 +10,9 @@ import {
   useIsAuthenticated,
   useLogout,
 } from '@/features/auth/queries';
+import { useLiveUpdates } from '@/app/live/useLiveUpdates';
+import { NotificationBell } from '@/features/notifications/components/NotificationBell';
+import { useNotificationToast } from '@/features/notifications/useNotificationToast';
 import { loginWithReturn, paths } from '@/shared/config/paths';
 import { ButtonLink } from '@/shared/ui/Button';
 import { cn } from '@/shared/lib/cn';
@@ -124,6 +127,7 @@ function SidebarContent({ sections, onNavigate }: { sections: NavSection[]; onNa
       </nav>
       <div className="space-y-2 border-t border-border p-3">
         <div className="flex items-center justify-end px-1">
+          {authenticated && <NotificationBell />}
           <LanguageSwitch />
           <ThemeToggle />
         </div>
@@ -177,6 +181,8 @@ export function AppShell() {
   const location = useLocation();
   const sections = useNavigation();
   useConfigurationFollowsToken();
+  useLiveUpdates(useNotificationToast());
+  const authenticated = useIsAuthenticated();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const closeDrawer = () => setDrawerOpen(false);
   // Phones get the marked destinations as tabs; everything else stays one tap away in the drawer.
@@ -191,6 +197,7 @@ export function AppShell() {
       <header className="glass sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border px-4 lg:hidden">
         <Brand />
         <div className="flex items-center gap-1">
+          {authenticated && <NotificationBell />}
           <ThemeToggle />
           <DialogPrimitive.Root open={drawerOpen} onOpenChange={setDrawerOpen}>
             <DialogPrimitive.Trigger

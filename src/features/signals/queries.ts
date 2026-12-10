@@ -1,11 +1,13 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { pageRequest } from '@/shared/api/types';
-import { signalsApi, type SignalListRequest } from './api';
+import { participationApi, signalsApi, type SignalListRequest } from './api';
+import type { ConfirmSignal } from './types';
 
 export const signalKeys = {
   list: (request: SignalListRequest) => ['signals', 'list', request] as const,
   detail: (id: string) => ['signals', 'detail', id] as const,
   reports: (id: string, page: number) => ['signals', 'reports', id, page] as const,
+  mine: (id: string) => ['signals', 'mine', id] as const,
 };
 
 /** Signals for the map or the list; the previous answer stays on screen while the next loads. */
@@ -27,3 +29,26 @@ export const useSignalReports = (id: string, page: number) =>
     queryFn: () => signalsApi.getReports(id, pageRequest(page)),
     placeholderData: keepPreviousData,
   });
+
+export const useMyParticipation = (id: string, enabled: boolean) =>
+  useQuery({ queryKey: signalKeys.mine(id), queryFn: () => participationApi.getMine(id), enabled });
+
+/** Every change to one's part recounts the signal, so the signal and the lists are read again. */
+const useParticipationMutation = <T>(mutationFn: (input: T) => Promise<unknown>) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn,
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['signals'] }),
+  });
+};
+
+export const useConfirmSignal = (id: string) =>
+  useParticipationMutation((body: ConfirmSignal) => participationApi.confirm(id, body));
+
+export const useRemoveConfirmation = (id: string) =>
+  useParticipationMutation(() => participationApi.removeConfirmation(id));
+
+export const useFollowSignal = (id: string) =>
+  useParticipationMutation((follow: boolean) =>
+    follow ? participationApi.follow(id) : participationApi.unfollow(id),
+  );
