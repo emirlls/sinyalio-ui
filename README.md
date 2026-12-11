@@ -15,42 +15,42 @@ Görüntüler yerel ortamda, Eskişehir için oluşturulmuş örnek verilerle al
 ### Ana sayfa
 Seçilen şehrin haritası, açık sinyal sayısı, çözülme oranı ve son sinyaller.
 
-![Ana sayfa](docs/screenshots/home.png)
+![Ana sayfa](.github/assets/home.png)
 
 ### Keşfet
 Giriş yapmadan da açılabilen harita; nokta ve ısı görünümleri, şehir, kategori, zaman ve durum filtreleri.
 
 | Noktalar | Isı haritası |
 | --- | --- |
-| ![Keşfet noktalar](docs/screenshots/explore.png) | ![Keşfet ısı haritası](docs/screenshots/explore-heat.png) |
+| ![Keşfet noktalar](.github/assets/explore.png) | ![Keşfet ısı haritası](.github/assets/explore-heat.png) |
 
 ### Sinyal detayı
 Sinyali oluşturan bildirimler, yaklaşık konum, katılım sayıları ve "Sen ne gözlemliyorsun?" yanıtları.
 
-![Sinyal detayı](docs/screenshots/signal.png)
+![Sinyal detayı](.github/assets/signal.png)
 
 ### Sorun bildir
 Başlık, açıklama, kategori, gözlem zamanı; il / ilçe / mahalle seçimi ve haritada işaretleme.
 
-![Sorun bildir](docs/screenshots/new-report.png)
+![Sorun bildir](.github/assets/new-report.png)
 
 ### Takip ettiklerim
 Takip edilen ve katılım verilen sinyaller.
 
-![Takip ettiklerim](docs/screenshots/following.png)
+![Takip ettiklerim](.github/assets/following.png)
 
 ### Moderasyon ve yönetim
 Otomatik taramanın tuttuğu ya da şikâyet edilen bildirimler, kategori yönetimi ve platform paneli.
 
 | Moderasyon | Kategoriler |
 | --- | --- |
-| ![Moderasyon](docs/screenshots/moderation.png) | ![Kategoriler](docs/screenshots/categories.png) |
+| ![Moderasyon](.github/assets/moderation.png) | ![Kategoriler](.github/assets/categories.png) |
 
-![Platform paneli](docs/screenshots/admin-dashboard.png)
+![Platform paneli](.github/assets/admin-dashboard.png)
 
 ### Mobil
 
-<img src="docs/screenshots/mobile-signal.png" alt="Mobil sinyal detayı" width="320">
+<img src=".github/assets/mobile-signal.png" alt="Mobil sinyal detayı" width="320">
 
 ## Mimari
 
