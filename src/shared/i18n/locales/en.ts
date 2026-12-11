@@ -53,7 +53,7 @@ export const en: Translation = {
     },
     visual: {
       label: 'Reports from different people join into one signal on the map',
-      cardTitle: 'Deep pothole on the road',
+      cardTitle: 'Constant power cuts',
       cardStatus: 'Active',
       cardMeta: '7 reports, confirmed by 8 people',
     },
@@ -72,6 +72,19 @@ export const en: Translation = {
         text: 'Say “me too” or “it’s fixed” to decide the signal’s status together, and hear about it when it changes.',
       },
     },
+    heat: {
+      title: 'See where problems pile up',
+      text: 'The heat view colours the areas where reports gather, so you can tell at a glance which problem is growing in which neighbourhood.',
+      points: {
+        filter: 'Filter by city, category and time range.',
+        toggle: 'Switch between points and heat with one tap.',
+        zoom: 'Zoom in and the heat layer gives way to individual signals.',
+      },
+      cta: 'Open the heat map',
+      low: 'Few',
+      high: 'Many',
+      visualLabel: 'Sample heat map colouring the areas where problems cluster',
+    },
     features: {
       title: 'What you can do',
       text: 'Sinyalio is not an official complaints channel; it gathers the problems around you on a shared map everyone can see.',
@@ -79,7 +92,10 @@ export const en: Translation = {
         title: 'Explore the map',
         text: 'Filter open and resolved signals in your city by category and time.',
       },
-      heat: { title: 'Heat view', text: 'See at a glance where problems cluster.' },
+      live: {
+        title: 'Live updates',
+        text: 'Open pages refresh as soon as new reports or status changes arrive.',
+      },
       categories: {
         title: 'Every kind of problem',
         text: 'Transport, roads, lighting, internet, cleaning, noise, accessibility and more.',

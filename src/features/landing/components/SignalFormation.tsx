@@ -130,7 +130,7 @@ export const SignalFormation = () => {
         </g>
       </svg>
 
-      <figcaption className="sf-card glass absolute right-[2%] bottom-[4%] w-56 rounded-2xl p-3.5 text-left shadow-[var(--shadow-card)] sm:right-[-2%]">
+      <figcaption className="sf-card glass absolute right-[2%] bottom-[4%] w-64 rounded-2xl p-3.5 text-left shadow-[var(--shadow-card)] sm:right-[-2%]">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm font-semibold">{t('landing.visual.cardTitle')}</span>
           <span className="rounded-md bg-danger-soft px-1.5 py-0.5 text-[11px] font-medium text-danger">

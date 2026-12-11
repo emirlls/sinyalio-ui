@@ -1,4 +1,4 @@
-import { Bell, EyeOff, Flame, MapPinned, ShieldCheck, Tags } from 'lucide-react';
+import { Bell, Check, EyeOff, MapPinned, Radio, ShieldCheck, Tags } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { paths } from '@/shared/config/paths';
@@ -6,16 +6,20 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { Brand } from '@/shared/ui/Brand';
 import { ButtonLink } from '@/shared/ui/Button';
 import { LanguageSwitch, ThemeToggle } from '@/shared/ui/Preferences';
+import { rememberMapMode } from '@/features/signals/model/mapMode';
+import { HeatGlance } from '../components/HeatGlance';
 import { SignalFormation } from '../components/SignalFormation';
 
 const STEPS = ['report', 'join', 'follow'] as const;
 
+const HEAT_POINTS = ['filter', 'toggle', 'zoom'] as const;
+
 const FEATURES: {
-  key: 'map' | 'heat' | 'categories' | 'follow' | 'privacy' | 'moderation';
+  key: 'map' | 'live' | 'categories' | 'follow' | 'privacy' | 'moderation';
   icon: ReactNode;
 }[] = [
   { key: 'map', icon: <MapPinned /> },
-  { key: 'heat', icon: <Flame /> },
+  { key: 'live', icon: <Radio /> },
   { key: 'categories', icon: <Tags /> },
   { key: 'follow', icon: <Bell /> },
   { key: 'privacy', icon: <EyeOff /> },
@@ -85,6 +89,34 @@ export default function LandingPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className="mx-auto w-full max-w-6xl px-4 pt-16 sm:px-6">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+            <HeatGlance />
+            <div className="max-w-lg">
+              <h2 className="font-display text-3xl font-semibold tracking-tight">
+                {t('landing.heat.title')}
+              </h2>
+              <p className="mt-3 leading-relaxed text-muted">{t('landing.heat.text')}</p>
+              <ul className="mt-6 space-y-3">
+                {HEAT_POINTS.map((point) => (
+                  <li key={point} className="flex gap-3 text-sm leading-relaxed">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                    <span>{t(`landing.heat.points.${point}`)}</span>
+                  </li>
+                ))}
+              </ul>
+              <ButtonLink
+                to={paths.explore}
+                variant="secondary"
+                className="mt-7"
+                onClick={() => rememberMapMode('heat')}
+              >
+                {t('landing.heat.cta')}
+              </ButtonLink>
+            </div>
           </div>
         </section>
 

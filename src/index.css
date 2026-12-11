@@ -479,3 +479,19 @@
     transform: scale(3.2);
   }
 }
+
+/* Landing heat picture: the warm patches breathe slowly, out of step with each other. */
+@media (prefers-reduced-motion: no-preference) {
+  .heat-glance .hg-spot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hg-breathe 6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -1.1s);
+  }
+}
+
+@keyframes hg-breathe {
+  50% {
+    transform: scale(1.12);
+  }
+}

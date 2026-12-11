@@ -51,7 +51,7 @@ export const tr = {
     },
     visual: {
       label: 'Farklı kişilerin bildirimleri haritada tek bir sinyalde birleşiyor',
-      cardTitle: 'Yolda derin çukur',
+      cardTitle: 'Sürekli elektrik kesintisi',
       cardStatus: 'Aktif',
       cardMeta: '7 bildirim, 8 kişi doğruladı',
     },
@@ -70,6 +70,19 @@ export const tr = {
         text: '“Ben de yaşıyorum” ya da “çözüldü” diyerek sinyalin durumunu birlikte belirleyin; değiştiğinde haber al.',
       },
     },
+    heat: {
+      title: 'Sorunların yoğunlaştığı yerleri gör',
+      text: 'Isı görünümü, bildirimlerin biriktiği bölgeleri renkle gösterir. Hangi mahallede hangi sorunun büyüdüğünü tek bakışta fark edersin.',
+      points: {
+        filter: 'Şehre, kategoriye ve zaman aralığına göre filtrele.',
+        toggle: 'Nokta ve ısı görünümü arasında tek dokunuşla geç.',
+        zoom: 'Yakınlaştıkça ısı katmanı yerini tek tek sinyallere bırakır.',
+      },
+      cta: 'Isı haritasını aç',
+      low: 'Az',
+      high: 'Yoğun',
+      visualLabel: 'Sorunların yoğunlaştığı bölgeleri renkle gösteren örnek ısı haritası',
+    },
     features: {
       title: 'Neler yapabilirsin?',
       text: 'Sinyalio resmî bir başvuru kanalı değil; mahallendeki sorunları herkesin görebileceği ortak bir haritada toplar.',
@@ -77,7 +90,10 @@ export const tr = {
         title: 'Haritada keşfet',
         text: 'Şehrindeki açık ve çözülen sinyalleri kategori ve zamana göre filtrele.',
       },
-      heat: { title: 'Isı görünümü', text: 'Sorunların yoğunlaştığı bölgeleri tek bakışta gör.' },
+      live: {
+        title: 'Canlı güncelleme',
+        text: 'Açık sayfalar yeni bildirimler ve durum değişiklikleriyle anında yenilenir.',
+      },
       categories: {
         title: 'Her tür sorun',
         text: 'Ulaşım, yol, aydınlatma, internet, temizlik, gürültü, erişilebilirlik ve daha fazlası.',
