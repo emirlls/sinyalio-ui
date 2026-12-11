@@ -6,7 +6,12 @@ export const ModerationCaseStatus = { Open: 0, Resolved: 1, Cancelled: 2 } as co
 export type ModerationCaseStatus = (typeof ModerationCaseStatus)[keyof typeof ModerationCaseStatus];
 
 /** Sinyalio.Enums.ModerationDecision. */
-export const ModerationDecision = { Approved: 0, Rejected: 1, ChangesRequested: 2 } as const;
+export const ModerationDecision = {
+  Approved: 0,
+  Rejected: 1,
+  ChangesRequested: 2,
+  AutoPublished: 3,
+} as const;
 export type ModerationDecision = (typeof ModerationDecision)[keyof typeof ModerationDecision];
 
 export interface ModerationQueueItem {
@@ -19,7 +24,16 @@ export interface ModerationQueueItem {
   observedAt: string;
   submittedAt: string;
   attachmentCount: number;
+  /** ScreeningFlag bits: why the report reached a moderator. */
+  reasons: number;
+  flagCount: number;
+  decision: ModerationDecision | null;
+  resolvedAt: string | null;
 }
+
+/** Sinyalio.Dtos.Moderation.ModerationQueueView: the queue's tabs. */
+export const ModerationQueueView = { NeedsReview: 0, RecentlyPublished: 1, Decided: 2 } as const;
+export type ModerationQueueView = (typeof ModerationQueueView)[keyof typeof ModerationQueueView];
 
 export interface ModerationCase {
   id: string;
@@ -30,6 +44,9 @@ export interface ModerationCase {
   creationTime: string;
   resolvedAt: string | null;
   resolvedByUserName: string | null;
+  /** ScreeningFlag bits: why this submission reached a moderator. */
+  reasons: number;
+  flagCount: number;
 }
 
 /** A report as a moderator reviews it: the exact place, its owner and every submission's outcome (newest first). */
@@ -38,7 +55,20 @@ export interface ModerationReport extends MyReport {
   ownerUserName: string | null;
   /** The signal the published report counts towards. */
   signalId: string | null;
+  /** The owner's reports wait for a moderator until one lifts the probation. */
+  ownerOnProbation: boolean;
+  /** ScreeningFlag bits of the newest case. */
+  reasons: number;
+  decision: ModerationDecision | null;
   cases: ModerationCase[];
+}
+
+/** A new decision, whatever was decided before. */
+export interface ReviseReport {
+  publish: boolean;
+  reason: ModerationReason | null;
+  note: string | null;
+  signalId: string | null;
 }
 
 export interface ApproveReport {

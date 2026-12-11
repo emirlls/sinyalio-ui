@@ -54,6 +54,22 @@ export interface PublicSignalReport {
   description: string;
   observedAt: string;
   areaPath: string;
+  /** The signed-in person wrote it. */
+  isMine: boolean;
+  /** The signed-in person flagged it and no moderator has decided since. */
+  flaggedByMe: boolean;
+}
+
+/** Sinyalio.Enums.FlagReason: why a citizen thinks a report should not be public. */
+export const FlagReason = { PersonalData: 0, Abusive: 1, Misleading: 2, Other: 3 } as const;
+export type FlagReason = (typeof FlagReason)[keyof typeof FlagReason];
+
+/** Server limit (ModerationConstants.FlagNoteMaxLength). */
+export const FLAG_NOTE_MAX_LENGTH = 500;
+
+export interface FlagReport {
+  reason: FlagReason;
+  note: string | null;
 }
 
 export interface BoundsQuery {

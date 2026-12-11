@@ -16,6 +16,7 @@ import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { Pagination } from '@/shared/ui/Pagination';
 import { PageLoader } from '@/shared/ui/Spinner';
 import { ErrorState, PageHeader } from '@/shared/ui/States';
+import { FlagReportButton } from '../components/FlagReportButton';
 import { InstitutionStatusBadge } from '../components/InstitutionStatusBadge';
 import { InstitutionUpdatesCard } from '../components/InstitutionUpdatesCard';
 import { ParticipationCard } from '../components/ParticipationCard';
@@ -130,6 +131,11 @@ function Timeline({ signal }: { signal: Signal }) {
                 <p className="mt-1 text-sm leading-relaxed whitespace-pre-line text-muted">
                   {report.description}
                 </p>
+                <Can permission={SignalPermissions.Default}>
+                  <div className="mt-1 -ml-2">
+                    <FlagReportButton report={report} />
+                  </div>
+                </Can>
               </li>
             ))}
           </ol>

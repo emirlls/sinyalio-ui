@@ -2,9 +2,16 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import type { PhotoSource } from '@/features/reports/queries';
 import { pageRequest } from '@/shared/api/types';
 import { moderationApi } from './api';
-import type { ApproveReport, DecisionBody, ModerationReport } from './types';
+import type {
+  ApproveReport,
+  DecisionBody,
+  ModerationQueueView,
+  ModerationReport,
+  ReviseReport,
+} from './types';
 
 export interface QueueFilter {
+  view: ModerationQueueView;
   cityId: string | null;
   categoryId: string | null;
 }
@@ -23,6 +30,7 @@ export const useModerationQueue = (page: number, filter: QueueFilter) =>
     queryFn: () =>
       moderationApi.getQueue({
         ...pageRequest(page),
+        view: filter.view,
         cityId: filter.cityId ?? undefined,
         categoryId: filter.categoryId ?? undefined,
       }),
@@ -64,3 +72,15 @@ export const useMoveReport = (id: string) =>
 
 export const useUnpublishReport = (id: string) =>
   useDecision((body: DecisionBody) => moderationApi.unpublish(id, body));
+
+export const useReviseReport = (id: string) =>
+  useDecision((body: ReviseReport) => moderationApi.revise(id, body));
+
+/** Lifting probation changes the report page's notice, so the report is read again. */
+export const useLiftProbation = (reportId: string) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (userId: string) => moderationApi.liftProbation(userId),
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: moderationKeys.report(reportId) }),
+  });
+};

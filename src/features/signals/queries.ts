@@ -1,7 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { pageRequest } from '@/shared/api/types';
 import { participationApi, signalsApi, type SignalListRequest } from './api';
-import type { ConfirmSignal } from './types';
+import type { ConfirmSignal, FlagReport } from './types';
 
 export const signalKeys = {
   list: (request: SignalListRequest) => ['signals', 'list', request] as const,
@@ -29,6 +29,16 @@ export const useSignalReports = (id: string, page: number) =>
     queryFn: () => signalsApi.getReports(id, pageRequest(page)),
     placeholderData: keepPreviousData,
   });
+
+/** The signal's reports are read again, so the report shows as flagged (or, hidden, drops out). */
+export const useFlagReport = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ reportId, body }: { reportId: string; body: FlagReport }) =>
+      signalsApi.flagReport(reportId, body),
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['signals'] }),
+  });
+};
 
 export const useMyParticipation = (id: string, enabled: boolean) =>
   useQuery({ queryKey: signalKeys.mine(id), queryFn: () => participationApi.getMine(id), enabled });

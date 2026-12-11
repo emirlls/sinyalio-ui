@@ -3,12 +3,14 @@ import { moderationReasonKey } from '@/features/reports/model/moderationReasons'
 import { enumName } from '@/shared/lib/enums';
 import { formatDateTime } from '@/shared/lib/datetime';
 import { Badge, type BadgeTone } from '@/shared/ui/Badge';
+import { ScreeningReasonChips } from './ScreeningReasonChips';
 import { ModerationCaseStatus, ModerationDecision, type ModerationCase } from '../types';
 
 const decisionTone: Record<ModerationDecision, BadgeTone> = {
   [ModerationDecision.Approved]: 'success',
   [ModerationDecision.Rejected]: 'danger',
   [ModerationDecision.ChangesRequested]: 'warning',
+  [ModerationDecision.AutoPublished]: 'success',
 };
 
 /** Every submission of the report and its outcome, newest first. */
@@ -30,12 +32,19 @@ export function CaseHistory({ cases }: { cases: ModerationCase[] }) {
             </p>
           )}
           {item.note && <p className="mt-1 whitespace-pre-line text-muted">“{item.note}”</p>}
+          {item.reasons !== 0 && (
+            <div className="mt-1.5">
+              <ScreeningReasonChips reasons={item.reasons} flagCount={item.flagCount} />
+            </div>
+          )}
           {item.status === ModerationCaseStatus.Resolved && (
             <p className="mt-1 text-xs text-muted">
-              {t('moderation.decided', {
-                user: item.resolvedByUserName ?? '—',
-                time: formatDateTime(item.resolvedAt),
-              })}
+              {item.decision === ModerationDecision.AutoPublished
+                ? t('moderation.decidedAutomatically', { time: formatDateTime(item.resolvedAt) })
+                : t('moderation.decided', {
+                    user: item.resolvedByUserName ?? '—',
+                    time: formatDateTime(item.resolvedAt),
+                  })}
             </p>
           )}
         </li>

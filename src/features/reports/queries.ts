@@ -24,13 +24,17 @@ export const useMyReport = (id: string) =>
   useQuery({ queryKey: reportKeys.detail(id), queryFn: () => reportsApi.get(id) });
 
 /** Every change returns the report as it now is: it replaces the cached copy, and the lists refetch. */
-const useReportMutation = <TVariables>(mutationFn: (variables: TVariables) => Promise<MyReport>) => {
+const useReportMutation = <TVariables>(
+  mutationFn: (variables: TVariables) => Promise<MyReport>,
+  alsoStale: readonly (readonly string[])[] = [],
+) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn,
     onSuccess: (report) => {
       queryClient.setQueryData(reportKeys.detail(report.id), report);
       void queryClient.invalidateQueries({ queryKey: ['reports', 'mine'] });
+      alsoStale.forEach((queryKey) => void queryClient.invalidateQueries({ queryKey }));
     },
   });
 };
@@ -40,7 +44,8 @@ export const useCreateReport = () => useReportMutation((body: ReportSave) => rep
 export const useUpdateReport = (id: string) =>
   useReportMutation((body: ReportSave) => reportsApi.update(id, body));
 
-export const useSubmitReport = (id: string) => useReportMutation(() => reportsApi.submit(id));
+/** A submitted report is usually published at once, so the signals are read again too. */
+export const useSubmitReport = (id: string) => useReportMutation(() => reportsApi.submit(id), [['signals']]);
 
 export const useWithdrawReport = (id: string) => useReportMutation(() => reportsApi.withdraw(id));
 

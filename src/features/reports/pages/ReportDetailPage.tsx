@@ -118,7 +118,16 @@ function ReportActions({ report }: { report: MyReport }) {
               description: t('reports.submitConfirmText'),
               confirmLabel: t('reports.submit'),
             });
-            if (ok) submit.mutate(undefined, { onSuccess: () => toast.success(t('reports.submitted')) });
+            if (ok)
+              submit.mutate(undefined, {
+                // Screening publishes most reports at once; a held one waits for a moderator.
+                onSuccess: (submitted) =>
+                  toast.success(
+                    submitted.moderationStatus === ModerationStatus.Approved
+                      ? t('reports.published')
+                      : t('reports.submitted'),
+                  ),
+              });
           }}
         >
           {!submit.isPending && <Send />} {t('reports.submit')}

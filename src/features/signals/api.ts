@@ -3,6 +3,7 @@ import type { PagedRequest, PagedResult } from '@/shared/api/types';
 import type {
   BoundsQuery,
   ConfirmSignal,
+  FlagReport,
   MySignalParticipation,
   PublicSignalReport,
   Signal,
@@ -25,6 +26,9 @@ export const signalsApi = {
   get: (id: string) => api.get<Signal>(`${base}/${id}`),
   getReports: (id: string, params: PagedRequest) =>
     api.get<PagedResult<PublicSignalReport>>(`${base}/${id}/reports`, { params }),
+  /** Flags a published report for a moderator; once per person. */
+  flagReport: (reportId: string, body: FlagReport) =>
+    api.post<void>(`${base}/reports/${reportId}/flag`, body),
 };
 
 /** The signed-in person's own part in a signal: their answer and whether they follow it. */

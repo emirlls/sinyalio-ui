@@ -1,3 +1,4 @@
+import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import { useCurrentUser } from '@/features/auth/queries';
@@ -8,7 +9,7 @@ import { ReportFacts } from '@/features/reports/components/ReportFacts';
 import { ReportStatusBadge } from '@/features/reports/components/ReportStatusBadge';
 import { ModerationStatus, ReportStatus } from '@/features/reports/types';
 import { paths, signalPath } from '@/shared/config/paths';
-import { ButtonLink } from '@/shared/ui/Button';
+import { Button, ButtonLink } from '@/shared/ui/Button';
 import { ModerationPermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { MapView } from '@/shared/map/MapView';
@@ -16,9 +17,10 @@ import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { PageLoader } from '@/shared/ui/Spinner';
 import { ErrorState, PageHeader } from '@/shared/ui/States';
 import { CaseHistory } from '../components/CaseHistory';
-import { DecisionPanel, PublishedPanel } from '../components/DecisionPanel';
-import { moderationPhotos, useModerationReport } from '../queries';
-import type { ModerationReport } from '../types';
+import { DecisionPanel, PublishedPanel, RevisePanel } from '../components/DecisionPanel';
+import { ScreeningReasonChips } from '../components/ScreeningReasonChips';
+import { moderationPhotos, useLiftProbation, useModerationReport } from '../queries';
+import { ModerationCaseStatus, type ModerationReport } from '../types';
 
 export default function ModerationReportPage() {
   const { t } = useTranslation();
@@ -40,6 +42,12 @@ function ReportReview({ report }: { report: ModerationReport }) {
   const own = user?.id === report.ownerId;
   const published =
     report.status === ReportStatus.Submitted && report.moderationStatus === ModerationStatus.Approved;
+  const openCase = report.cases[0]?.status === ModerationCaseStatus.Open;
+  // Rejected or handed back, or published with flags waiting: the decision can be changed.
+  const revisable =
+    report.moderationStatus === ModerationStatus.Rejected ||
+    report.moderationStatus === ModerationStatus.ChangesRequested ||
+    (published && openCase);
 
   return (
     <>
@@ -56,6 +64,12 @@ function ReportReview({ report }: { report: ModerationReport }) {
         }
       />
       <ModerationNotice report={report} />
+      {report.reasons !== 0 && (
+        <div className="mb-4">
+          <ScreeningReasonChips reasons={report.reasons} flagCount={report.cases[0]?.flagCount ?? 0} />
+        </div>
+      )}
+      {report.ownerOnProbation && !own && <ProbationNotice report={report} />}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           <Card>
@@ -87,6 +101,11 @@ function ReportReview({ report }: { report: ModerationReport }) {
                 <DecisionPanel report={report} />
               </Can>
             ))}
+          {revisable && !own && (
+            <Can permission={ModerationPermissions.Manage}>
+              <RevisePanel report={report} />
+            </Can>
+          )}
           {published && !own && (
             <Can permission={ModerationPermissions.Manage}>
               <PublishedPanel report={report} />
@@ -105,5 +124,28 @@ function ReportReview({ report }: { report: ModerationReport }) {
         </div>
       </div>
     </>
+  );
+}
+
+/** The owner's reports all wait for a moderator; a moderator can give them a fresh start. */
+function ProbationNotice({ report }: { report: ModerationReport }) {
+  const { t } = useTranslation();
+  const lift = useLiftProbation(report.id);
+  return (
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-info/25 bg-info-soft px-4 py-3 text-sm text-info">
+      <span>{t('moderation.probation.notice')}</span>
+      <Can permission={ModerationPermissions.Manage}>
+        <Button
+          size="sm"
+          variant="secondary"
+          loading={lift.isPending}
+          onClick={() =>
+            lift.mutate(report.ownerId, { onSuccess: () => toast.success(t('moderation.probation.lifted')) })
+          }
+        >
+          {t('moderation.probation.lift')}
+        </Button>
+      </Can>
+    </div>
   );
 }

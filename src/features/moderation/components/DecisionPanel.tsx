@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { moderationReasonKey, moderationReasons } from '@/features/reports/model/moderationReasons';
-import { MODERATION_NOTE_MAX_LENGTH, ModerationReason } from '@/features/reports/types';
+import { MODERATION_NOTE_MAX_LENGTH, ModerationReason, ModerationStatus } from '@/features/reports/types';
 import { paths } from '@/shared/config/paths';
 import { Button } from '@/shared/ui/Button';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
@@ -18,6 +18,7 @@ import {
   useMoveReport,
   useRejectReport,
   useRequestEdit,
+  useReviseReport,
   useSignalCandidates,
   useUnpublishReport,
 } from '../queries';
@@ -234,5 +235,49 @@ function ReasonForm({
         {!mutation.isPending && (destructive ? <X /> : <CornerUpLeft />)} {label}
       </Button>
     </form>
+  );
+}
+
+/**
+ * Changes an earlier decision: a rejected (or handed back) report is published after all, and a published report
+ * people flagged is kept public, which clears the flags.
+ */
+export function RevisePanel({ report }: { report: ModerationReport }) {
+  const { t } = useTranslation();
+  const revise = useReviseReport(report.id);
+  const [note, setNote] = useState('');
+  const keeping = report.moderationStatus === ModerationStatus.Approved;
+  const label = keeping ? t('moderation.revise.keep') : t('moderation.revise.publish');
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    revise.mutate(
+      { publish: true, reason: null, note: note.trim() || null, signalId: null },
+      { onSuccess: () => toast.success(keeping ? t('moderation.revise.kept') : t('moderation.approved')) },
+    );
+  };
+
+  return (
+    <Card>
+      <CardHeader
+        title={t('moderation.revise.title')}
+        description={keeping ? t('moderation.revise.keepText') : t('moderation.revise.publishText')}
+      />
+      <CardContent>
+        <form className="space-y-4" onSubmit={submit}>
+          <Field label={t('moderation.note')} hint={t('moderation.noteHint')} optional>
+            <Textarea
+              rows={3}
+              maxLength={MODERATION_NOTE_MAX_LENGTH}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+          </Field>
+          <Button type="submit" className="w-full" loading={revise.isPending}>
+            {!revise.isPending && <Check />} {label}
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
   );
 }
