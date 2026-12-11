@@ -69,6 +69,11 @@ export const en: Translation = {
     noResults: 'No place with this name.',
     selected: 'Selected:',
     clear: 'Clear the selection',
+    onboarding: {
+      title: 'Which city do you live in?',
+      text: 'The map and reports will open on it. You can change it any time in Account.',
+      skip: 'Not now',
+    },
   },
   categories: {
     title: 'Problems you can report',
@@ -528,6 +533,10 @@ export const en: Translation = {
       name: 'First name',
       surname: 'Last name',
       phone: 'Phone',
+    },
+    city: {
+      title: 'Your city',
+      text: 'The map, home page and report form open on this city. It is kept on your account.',
     },
     password: {
       title: 'Password',

@@ -29,5 +29,6 @@ export const storageKeys = {
   theme: 'sinyalio.theme',
   staleBuildReload: 'sinyalio.staleBuildReload',
   preferredCity: 'sinyalio.city',
+  cityPromptSkipped: 'sinyalio.cityPromptSkipped',
   organization: 'sinyalio.organization',
 } as const;

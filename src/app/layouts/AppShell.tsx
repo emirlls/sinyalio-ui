@@ -1,3 +1,4 @@
+import { CityOnboardingDialog } from '@/features/areas/components/CityOnboardingDialog';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ChevronsUpDown, LogOut, Menu as MenuIcon, Settings, X } from 'lucide-react';
 import { useState } from 'react';
@@ -232,6 +233,7 @@ export function AppShell() {
       </main>
 
       <MobileTabBar tabs={tabs} onOpenMenu={() => setDrawerOpen(true)} />
+      {authenticated && <CityOnboardingDialog />}
     </div>
   );
 }

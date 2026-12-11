@@ -33,8 +33,10 @@ export default function ExplorePage() {
   const [view, setView] = useState<View>(wide ? 'map' : 'list');
   const cities = useCities();
   const categories = useCategories();
-  const [preferredCity, setPreferredCity] = usePreferredCity();
-  const cityId = preferredCity?.id ?? '';
+  const [preferredCity] = usePreferredCity();
+  // Looking at another city here is a view choice; the account city changes only in Account.
+  const [cityOverride, setCityOverride] = useState<string | null>(null);
+  const cityId = cityOverride ?? preferredCity?.id ?? '';
   const [categoryId, setCategoryId] = useState('');
   const [status, setStatus] = useState<StatusFilter>('open');
   const [period, setPeriod] = useState<PeriodFilter>('d90');
@@ -85,8 +87,7 @@ export default function ExplorePage() {
           aria-label={t('signals.allCities')}
           value={cityId}
           onChange={(event) => {
-            const next = cities.data?.find((c) => c.id === event.target.value);
-            setPreferredCity(next ? { id: next.id, name: next.name } : null);
+            setCityOverride(event.target.value);
             setMapBounds(null);
             resetPage();
           }}

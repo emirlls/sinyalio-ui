@@ -1,8 +1,10 @@
 import { useCallback, useSyncExternalStore } from 'react';
+import { useIsAuthenticated } from '@/features/auth/queries';
+import { useMyProfile, useUpdateMyProfile } from '@/features/me/queries';
 import { z } from 'zod';
 import { safeStorage, storageKeys } from '@/shared/lib/storage';
 
-/** The city the user looks at, remembered on this device so the map opens there next time. */
+/** A city the user looks at; remembered on this device, and on the account when signed in. */
 export interface PreferredCity {
   id: string;
   name: string;
@@ -46,9 +48,46 @@ const subscribe = (listener: () => void) => {
   return () => listeners.delete(listener);
 };
 
-/** The saved city and a setter; every component using it follows a change. */
-export const usePreferredCity = () => {
+/** The city chosen on this device, and a setter; every component using it follows a change. */
+export const useBrowserCity = () => {
   const city = useSyncExternalStore(subscribe, readPreferredCity);
   const setCity = useCallback((next: PreferredCity | null) => savePreferredCity(next), []);
+  return [city, setCity] as const;
+};
+
+/** The city a person's account keeps, as the profile endpoint returns it. */
+export interface AccountCity {
+  cityId: string | null;
+  cityName: string | null;
+}
+
+/**
+ * The city the app opens on: the one kept on the account, or, signed out, before the profile arrives or when the
+ * account has none, the one chosen on this device.
+ */
+export const resolvePreferredCity = (
+  account: AccountCity | undefined,
+  browser: PreferredCity | null,
+): PreferredCity | null =>
+  account?.cityId && account.cityName ? { id: account.cityId, name: account.cityName } : browser;
+
+/**
+ * The city the app opens on, and a setter. Signed in, it is kept on the account (and on this device, for after
+ * signing out); signed out, on this device only.
+ */
+export const usePreferredCity = () => {
+  const authenticated = useIsAuthenticated();
+  const profile = useMyProfile(authenticated);
+  const update = useUpdateMyProfile();
+  const [browserCity, setBrowserCity] = useBrowserCity();
+  const city = resolvePreferredCity(authenticated ? profile.data : undefined, browserCity);
+  const { mutate } = update;
+  const setCity = useCallback(
+    (next: PreferredCity | null) => {
+      setBrowserCity(next);
+      if (authenticated) mutate({ cityId: next?.id ?? null });
+    },
+    [authenticated, mutate, setBrowserCity],
+  );
   return [city, setCity] as const;
 };

@@ -10,3 +10,13 @@ export interface MyOverview {
 export interface DeleteMyAccount {
   password: string;
 }
+
+/** What the account keeps besides the sign-in identity. */
+export interface MyProfile {
+  cityId: string | null;
+  cityName: string | null;
+}
+
+export interface UpdateMyProfile {
+  cityId: string | null;
+}

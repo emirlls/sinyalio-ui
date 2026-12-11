@@ -67,6 +67,11 @@ export const tr = {
     noResults: 'Bu adla bir yer bulunamadı.',
     selected: 'Seçilen:',
     clear: 'Seçimi temizle',
+    onboarding: {
+      title: 'Hangi ilde yaşıyorsun?',
+      text: 'Harita ve bildirimler bu ille açılsın. İstediğin zaman Hesap sayfasından değiştirebilirsin.',
+      skip: 'Şimdi değil',
+    },
   },
   categories: {
     title: 'Bildirilebilecek sorunlar',
@@ -525,6 +530,10 @@ export const tr = {
       name: 'Ad',
       surname: 'Soyad',
       phone: 'Telefon',
+    },
+    city: {
+      title: 'Yaşadığın il',
+      text: 'Harita, ana sayfa ve bildirim formu bu ille açılır. Hesabında saklanır.',
     },
     password: {
       title: 'Parola',

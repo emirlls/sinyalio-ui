@@ -1,9 +1,9 @@
-import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLogout } from '@/features/auth/queries';
 import { pageRequest } from '@/shared/api/types';
 import { meApi } from './api';
 import { downloadJson, exportFileName } from './model/exportFile';
-import type { DeleteMyAccount } from './types';
+import type { DeleteMyAccount, UpdateMyProfile } from './types';
 
 export const useMyOverview = (enabled = true) =>
   useQuery({ queryKey: ['me', 'overview'], queryFn: meApi.getOverview, enabled });
@@ -15,6 +15,19 @@ export const useFollowedSignals = (page: number) =>
     queryFn: () => meApi.getFollowedSignals(pageRequest(page)),
     placeholderData: keepPreviousData,
   });
+
+const profileKey = ['me', 'profile'] as const;
+
+export const useMyProfile = (enabled = true) =>
+  useQuery({ queryKey: profileKey, queryFn: meApi.getProfile, enabled, staleTime: 5 * 60_000 });
+
+export const useUpdateMyProfile = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: UpdateMyProfile) => meApi.updateProfile(body),
+    onSuccess: (profile) => queryClient.setQueryData(profileKey, profile),
+  });
+};
 
 export const useDownloadMyData = () =>
   useMutation({
