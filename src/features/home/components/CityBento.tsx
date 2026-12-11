@@ -7,9 +7,7 @@ import { useCities } from '@/features/areas/queries';
 import { SignalRow } from '@/features/signals/components/SignalList';
 import { SignalMap } from '@/features/signals/components/SignalMap';
 import { useMapMode } from '@/features/signals/model/mapMode';
-import { areaBounds } from '@/features/signals/model/bounds';
 import { useSignals } from '@/features/signals/queries';
-import { MAX_MAP_RESULTS } from '@/features/signals/types';
 import { paths, signalPath } from '@/shared/config/paths';
 import { BentoGrid } from '@/shared/ui/BentoGrid';
 import { CountUp } from '@/shared/ui/motion/CountUp';
@@ -18,6 +16,7 @@ import { Segmented } from '@/shared/ui/Segmented';
 import { Spark } from '@/shared/ui/Spark';
 import { Tile } from '@/shared/ui/Tile';
 import { summarizeArea } from '../model/areaSummary';
+import { citySignalsRequest } from '../model/cityRequest';
 import { summarizeCity } from '../model/citySummary';
 
 const LIVE_COUNT = 4;
@@ -30,10 +29,7 @@ export function CityBento({ city }: { city: PreferredCity | null }) {
   const cities = useCities();
   const [mapMode, setMapMode] = useMapMode();
   const area = cities.data?.find((c) => c.id === city?.id) ?? null;
-  const signals = useSignals(
-    { ...(area ? areaBounds(area) : {}), skipCount: 0, maxResultCount: MAX_MAP_RESULTS },
-    !city || !!area,
-  );
+  const signals = useSignals(citySignalsRequest(city?.id ?? null));
   const items = useMemo(() => signals.data?.items ?? [], [signals.data]);
   const facts = useMemo(() => {
     const now = new Date();
