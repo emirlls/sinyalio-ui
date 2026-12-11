@@ -17,12 +17,10 @@ import { Pagination } from '@/shared/ui/Pagination';
 import { PageLoader } from '@/shared/ui/Spinner';
 import { ErrorState, PageHeader } from '@/shared/ui/States';
 import { FlagReportButton } from '../components/FlagReportButton';
-import { InstitutionStatusBadge } from '../components/InstitutionStatusBadge';
-import { InstitutionUpdatesCard } from '../components/InstitutionUpdatesCard';
 import { ParticipationCard } from '../components/ParticipationCard';
 import { SignalStatusBadge } from '../components/SignalStatusBadge';
 import { useSignal, useSignalReports } from '../queries';
-import { InstitutionStatus, type Signal } from '../types';
+import type { Signal } from '../types';
 
 export default function SignalDetailPage() {
   const { t } = useTranslation();
@@ -45,9 +43,6 @@ function SignalDetail({ signal }: { signal: Signal }) {
         eyebrow={
           <span className="flex flex-wrap gap-2">
             <SignalStatusBadge status={signal.status} />
-            {signal.institutionStatus !== InstitutionStatus.None && (
-              <InstitutionStatusBadge status={signal.institutionStatus} />
-            )}
           </span>
         }
         back={{ to: paths.explore, label: t('signals.back') }}
@@ -61,7 +56,6 @@ function SignalDetail({ signal }: { signal: Signal }) {
               </CardContent>
             </Card>
           )}
-          <InstitutionUpdatesCard updates={signal.institutionUpdates} />
           <Timeline signal={signal} />
         </div>
         <div className="space-y-6">

@@ -37,6 +37,6 @@ export interface PlatformDashboard {
     medianDecisionMinutes: number | null;
     onProbation: number;
   };
-  organizations: { actionsRecorded: number; medianHoursToFirstAction: number | null };
+  community: { resolvedVotes: number; resolvedSignals: number };
   system: { lastBackupAt: string | null };
 }

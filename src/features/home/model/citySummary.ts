@@ -1,13 +1,13 @@
 import { statusesFor } from '@/features/signals/model/signalStatus';
-import { InstitutionStatus, type SignalStatus, type SignalSummary } from '@/features/signals/types';
+import type { SignalStatus, SignalSummary } from '@/features/signals/types';
 
 export interface CitySummary {
   /** Signals first seen on each of the last 7 days (UTC), oldest first, today last. */
   weeklySpark: number[];
   /** Resolved or monitored, out of all listed; 0..1. */
   resolvedShare: number;
-  /** Signals an institution has said something about, out of all listed; 0..1. */
-  respondedShare: number;
+  /** "The problem is gone" votes on the listed signals. */
+  resolvedVotes: number;
 }
 
 const DAY_MS = 86_400_000;
@@ -28,6 +28,6 @@ export const summarizeCity = (signals: SignalSummary[], now: Date): CitySummary 
   return {
     weeklySpark,
     resolvedShare: share(signals.filter((s) => resolved.has(s.status)).length),
-    respondedShare: share(signals.filter((s) => s.institutionStatus !== InstitutionStatus.None).length),
+    resolvedVotes: signals.reduce((sum, s) => sum + s.resolvedVoteCount, 0),
   };
 };

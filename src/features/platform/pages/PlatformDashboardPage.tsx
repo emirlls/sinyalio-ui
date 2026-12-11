@@ -31,7 +31,7 @@ const Big = ({ children }: { children: ReactNode }) => (
   <div className="font-display text-4xl leading-none font-semibold tabular text-gradient">{children}</div>
 );
 
-/** The administrators' view of the whole platform: activity, where problems are, moderation and organizations. */
+/** The administrators' view of the whole platform: activity, where problems are, moderation and citizens' votes. */
 export default function PlatformDashboardPage() {
   const { t } = useTranslation();
   useDocumentTitle(t('nav.platformDashboard'));
@@ -46,8 +46,6 @@ export default function PlatformDashboardPage() {
       : value < 120
         ? t('platformDashboard.minutes', { count: Math.round(value) })
         : t('platformDashboard.hours', { count: Math.round(value / 60) });
-  const hours = (value: number | null) =>
-    value === null ? t('platformDashboard.none') : t('platformDashboard.hours', { count: Math.round(value) });
 
   const header = (
     <PageHeader
@@ -212,14 +210,17 @@ export default function PlatformDashboardPage() {
           </dl>
         </Tile>
 
-        <Tile label={t('platformDashboard.organizations.actions')}>
+        <Tile label={t('platformDashboard.community.resolvedVotes')}>
           <Big>
-            <CountUp value={d.organizations.actionsRecorded} />
+            <CountUp value={d.community.resolvedVotes} />
           </Big>
+          <p className="mt-3 text-xs text-muted">{t('platformDashboard.community.resolvedVotesText')}</p>
         </Tile>
-        <Tile label={t('platformDashboard.organizations.firstAction')}>
-          <Big>{hours(d.organizations.medianHoursToFirstAction)}</Big>
-          <p className="mt-3 text-xs text-muted">{t('platformDashboard.organizations.firstActionText')}</p>
+        <Tile label={t('platformDashboard.community.resolvedSignals')}>
+          <Big>
+            <CountUp value={d.community.resolvedSignals} />
+          </Big>
+          <p className="mt-3 text-xs text-muted">{t('platformDashboard.community.resolvedSignalsText')}</p>
         </Tile>
         <Tile span={2} label={t('platformDashboard.system.title')}>
           <div className="flex items-center gap-3">

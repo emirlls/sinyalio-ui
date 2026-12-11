@@ -113,11 +113,11 @@ export function CityBento({ city }: { city: PreferredCity | null }) {
         </Link>
       </Tile>
 
-      <Tile label={t('home.city.responded')}>
+      <Tile label={t('home.city.resolvedVotes')}>
         <div className="font-display text-4xl leading-none font-semibold tabular text-gradient">
-          {percent(facts.respondedShare)}
+          <CountUp value={facts.resolvedVotes} />
         </div>
-        <p className="mt-3 text-sm text-muted">{t('home.city.respondedText')}</p>
+        <p className="mt-3 text-sm text-muted">{t('home.city.resolvedVotesText')}</p>
       </Tile>
 
       <Tile label={t('home.area.confirmedThisWeek')}>

@@ -45,33 +45,6 @@ export const PrivacyPermissions = {
   Delete: name('Privacy', 'Delete'),
 } as const;
 
-/** Seeing one's organizations (everyone) and creating organizations (platform administrators). */
-export const OrganizationPermissions = {
-  Default: name('Organizations', 'Default'),
-  Provision: name('Organizations', 'Provision'),
-} as const;
-
-/** Granted inside an organization from the member's role (product spec §4.2). */
-export const OrganizationMemberPermissions = {
-  Default: name('OrganizationMembers', 'Default'),
-  Manage: name('OrganizationMembers', 'Manage'),
-} as const;
-
-export const OrganizationAreaPermissions = {
-  Default: name('OrganizationAreas', 'Default'),
-  Manage: name('OrganizationAreas', 'Manage'),
-} as const;
-
-export const OrganizationInsightPermissions = {
-  Default: name('OrganizationInsights', 'Default'),
-  Export: name('OrganizationInsights', 'Export'),
-} as const;
-
-export const InstitutionActionPermissions = {
-  Default: name('InstitutionActions', 'Default'),
-  Manage: name('InstitutionActions', 'Manage'),
-} as const;
-
 type ValuesOf<T> = T[keyof T];
 
 export type PermissionName =
@@ -81,9 +54,4 @@ export type PermissionName =
   | ValuesOf<typeof ModerationPermissions>
   | ValuesOf<typeof CategoryPermissions>
   | ValuesOf<typeof PlatformPermissions>
-  | ValuesOf<typeof PrivacyPermissions>
-  | ValuesOf<typeof OrganizationPermissions>
-  | ValuesOf<typeof OrganizationMemberPermissions>
-  | ValuesOf<typeof OrganizationAreaPermissions>
-  | ValuesOf<typeof OrganizationInsightPermissions>
-  | ValuesOf<typeof InstitutionActionPermissions>;
+  | ValuesOf<typeof PrivacyPermissions>;

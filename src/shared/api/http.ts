@@ -12,7 +12,6 @@ interface RetriableRequestConfig extends InternalAxiosRequestConfig {
  * HTTP client for the Sinyalio / ABP REST API.
  * - attaches the bearer token (refreshing it first when it is about to expire) and Accept-Language,
  * - retries once with a refreshed token on 401,
- * - selects the organization (ABP tenant) of organization requests through the `__tenant` header,
  * - turns every failure into an ApiError carrying ABP's localized message.
  */
 export const http = axios.create({
@@ -62,22 +61,11 @@ http.interceptors.response.use(undefined, async (error: unknown) => {
   throw toApiError(error);
 });
 
-/**
- * ABP's tenant resolver reads the organization from this header. It only selects the context: the API still checks
- * that the user belongs to that organization before it serves anything.
- */
-export const TENANT_HEADER = '__tenant';
-
 export interface RequestOptions {
-  /** Organization (tenant) of the request; personal requests leave it out. */
-  tenantId?: string | null;
   params?: object;
 }
 
-const toConfig = ({ tenantId, params }: RequestOptions = {}): AxiosRequestConfig => ({
-  params,
-  headers: tenantId ? { [TENANT_HEADER]: tenantId } : undefined,
-});
+const toConfig = ({ params }: RequestOptions = {}): AxiosRequestConfig => ({ params });
 
 /** Unwraps the response body. */
 export const api = {
@@ -92,10 +80,9 @@ export const api = {
     (await http.post<T>(url, form, { ...toConfig(options), timeout: 120_000 })).data,
   /** Files (resumes) come back as blobs so they can be saved without exposing the token in a URL. */
   download: async (url: string, options?: RequestOptions) => {
-    const config = toConfig(options);
     // The client asks for JSON by default; a file must be asked for as itself, or MVC serializes the stream object.
-    const headers = { ...config.headers, Accept: '*/*' };
-    return (await http.get<Blob>(url, { ...config, headers, responseType: 'blob' })).data;
+    const headers = { Accept: '*/*' };
+    return (await http.get<Blob>(url, { ...toConfig(options), headers, responseType: 'blob' })).data;
   },
 };
 

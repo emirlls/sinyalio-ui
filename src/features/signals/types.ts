@@ -9,10 +9,6 @@ export const SignalStatus = {
 } as const;
 export type SignalStatus = (typeof SignalStatus)[keyof typeof SignalStatus];
 
-/** Sinyalio.Enums.InstitutionStatus: what the responsible institution says it does. */
-export const InstitutionStatus = { None: 0, Acknowledged: 1, InProgress: 2, Resolved: 3 } as const;
-export type InstitutionStatus = (typeof InstitutionStatus)[keyof typeof InstitutionStatus];
-
 /** A signal on the map or in a list; its point is a generalized centre. */
 export interface SignalSummary {
   id: string;
@@ -22,7 +18,6 @@ export interface SignalSummary {
   longitude: number;
   areaPath: string;
   status: SignalStatus;
-  institutionStatus: InstitutionStatus;
   reportCount: number;
   /** Independent people still affected: reporters and those who said “me too”, less those who said it is fixed. */
   contributorCount: number;
@@ -32,19 +27,9 @@ export interface SignalSummary {
   lastObservedAt: string;
 }
 
-/** What an institution publicly said it is doing about a signal. */
-export interface InstitutionUpdate {
-  organizationName: string;
-  status: InstitutionStatus;
-  summary: string;
-  creationTime: string;
-}
-
 export interface Signal extends SignalSummary {
   summary: string | null;
   lastCalculatedAt: string | null;
-  /** Newest first. */
-  institutionUpdates: InstitutionUpdate[];
 }
 
 /** A public report under its signal: no owner, place or photos. */

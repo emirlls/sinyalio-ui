@@ -14,7 +14,6 @@ const signal = (overrides: Partial<SignalSummary>): SignalSummary => ({
   longitude: 30.52,
   areaPath: 'Tepebaşı',
   status: SignalStatus.Active,
-  institutionStatus: 0 as SignalSummary['institutionStatus'],
   reportCount: 1,
   contributorCount: 1,
   confirmationCount: 0,

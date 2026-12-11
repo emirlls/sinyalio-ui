@@ -14,13 +14,9 @@ import type {
 } from './types';
 
 export const accountApi = {
-  /**
-   * Current user and granted permissions (auth.grantedPolicies). Organization permissions are granted inside the
-   * organization's tenant, so they are read with that organization selected.
-   */
-  getApplicationConfiguration: (tenantId?: string | null) =>
+  /** Current user and granted permissions (auth.grantedPolicies). */
+  getApplicationConfiguration: () =>
     api.get<ApplicationConfiguration>('/api/abp/application-configuration', {
-      tenantId,
       params: { includeLocalizationResources: false },
     }),
 

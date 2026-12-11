@@ -31,5 +31,4 @@ export const storageKeys = {
   preferredCity: 'sinyalio.city',
   cityPromptSkipped: 'sinyalio.cityPromptSkipped',
   mapMode: 'sinyalio.mapMode',
-  organization: 'sinyalio.organization',
 } as const;

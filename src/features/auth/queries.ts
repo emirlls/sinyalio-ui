@@ -2,7 +2,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { useOrganizationStore } from '@/features/organizations/organizationStore';
 import { onTokenRenewed, selectIsAuthenticated, useSessionStore } from '@/shared/auth/sessionStore';
 import { tokenManager } from '@/shared/auth/tokenManager';
 import type { PermissionName } from '@/shared/domain/permissions';
@@ -20,8 +19,7 @@ import type {
 } from './types';
 
 export const authKeys = {
-  applicationConfiguration: (scope: 'user' | 'anonymous', tenantId: string | null = null) =>
-    ['application-configuration', scope, tenantId ?? 'personal'] as const,
+  applicationConfiguration: (scope: 'user' | 'anonymous') => ['application-configuration', scope] as const,
   profile: () => ['account', 'profile'] as const,
   passwordResetToken: (token: PasswordResetToken) =>
     ['account', 'password-reset-token', token.userId, token.resetToken] as const,
@@ -29,9 +27,9 @@ export const authKeys = {
 
 export const useIsAuthenticated = () => useSessionStore(selectIsAuthenticated);
 
-export const applicationConfigurationQuery = (authenticated: boolean, tenantId: string | null = null) => ({
-  queryKey: authKeys.applicationConfiguration(authenticated ? 'user' : 'anonymous', tenantId),
-  queryFn: () => accountApi.getApplicationConfiguration(tenantId),
+export const applicationConfigurationQuery = (authenticated: boolean) => ({
+  queryKey: authKeys.applicationConfiguration(authenticated ? 'user' : 'anonymous'),
+  queryFn: () => accountApi.getApplicationConfiguration(),
   staleTime: 5 * 60_000,
 });
 
@@ -67,17 +65,6 @@ export type PermissionChecks = ReturnType<typeof permissionChecks>;
 /** Permission checks against auth.grantedPolicies. */
 export const usePermissions = (): PermissionChecks => {
   const { data } = useApplicationConfiguration();
-  const granted = data?.auth.grantedPolicies;
-  return useMemo(() => permissionChecks(granted), [granted]);
-};
-
-/** Permission checks inside an organization (its role permissions); none without one. */
-export const useOrganizationPermissions = (tenantId: string | null): PermissionChecks => {
-  const authenticated = useIsAuthenticated();
-  const { data } = useQuery({
-    ...applicationConfigurationQuery(authenticated, tenantId),
-    enabled: authenticated && !!tenantId,
-  });
   const granted = data?.auth.grantedPolicies;
   return useMemo(() => permissionChecks(granted), [granted]);
 };
@@ -123,8 +110,6 @@ export const useLogout = () => {
   const queryClient = useQueryClient();
   return useCallback(async () => {
     await tokenManager.signOut();
-    // The next person on this device starts without the previous one's organization.
-    useOrganizationStore.getState().clear();
     queryClient.clear();
   }, [queryClient]);
 };
