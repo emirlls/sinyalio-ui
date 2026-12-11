@@ -1,3 +1,4 @@
+import type { MyReport } from '@/features/reports/types';
 export const DashboardPeriod = { Week: 0, Month: 1, Year: 2 } as const;
 export type DashboardPeriod = (typeof DashboardPeriod)[keyof typeof DashboardPeriod];
 
@@ -39,4 +40,24 @@ export interface PlatformDashboard {
   };
   community: { resolvedVotes: number; resolvedSignals: number };
   system: { lastBackupAt: string | null };
+}
+
+/** A user account as administrators see it. */
+export interface PlatformUser {
+  id: string;
+  userName: string;
+  name: string | null;
+  surname: string | null;
+  email: string;
+  emailConfirmed: boolean;
+  isActive: boolean;
+  roles: string[];
+  /** Every report the user has, drafts included. */
+  reportCount: number;
+  creationTime: string;
+}
+
+/** One of a user's reports: as its owner sees it, and the signal it is in. */
+export interface PlatformUserReport extends MyReport {
+  signalId: string | null;
 }

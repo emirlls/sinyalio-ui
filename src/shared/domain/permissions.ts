@@ -30,9 +30,10 @@ export const ModerationPermissions = {
   Manage: name('Moderation', 'Manage'),
 } as const;
 
-/** The platform dashboard (administrators only). */
+/** The platform dashboard and the user accounts with their reports (administrators only). */
 export const PlatformPermissions = {
   Dashboard: name('Platform', 'Dashboard'),
+  Users: name('Platform', 'Users'),
 } as const;
 
 export const CategoryPermissions = {
