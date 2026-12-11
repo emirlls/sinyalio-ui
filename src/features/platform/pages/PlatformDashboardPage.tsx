@@ -120,7 +120,7 @@ export default function PlatformDashboardPage() {
         <Tile span={3} rows={2} label={t('platformDashboard.activity.title')}>
           <ActivityChart buckets={d.activity} period={period} />
         </Tile>
-        <Tile rows={2} label={t('platformDashboard.growing.title')}>
+        <Tile rows={2} label={t('platformDashboard.growing.title')} className="sm:col-span-2 lg:col-span-1">
           {d.fastestGrowing.length === 0 ? (
             <p className="text-sm text-muted">{t('platformDashboard.growing.empty')}</p>
           ) : (
