@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react';
-import { useCountUp } from '@/shared/hooks/useCountUp';
+import { CountUp } from './motion/CountUp';
 import { cn } from '@/shared/lib/cn';
-
-const CountUp = ({ value }: { value: number }) => <>{useCountUp(value)}</>;
 
 export const StatTile = ({
   label,
@@ -20,12 +18,7 @@ export const StatTile = ({
   tone?: 'default' | 'success' | 'warning' | 'danger';
   className?: string;
 }) => (
-  <div
-    className={cn(
-      'relative overflow-hidden rounded-[1.25rem] border border-border bg-surface p-4 shadow-card sm:p-5',
-      className,
-    )}
-  >
+  <div className={cn('tile relative overflow-hidden p-4 sm:p-5', className)}>
     <div className="flex items-center justify-between gap-2 text-sm text-muted">
       <span className="truncate">{label}</span>
       {icon && (
@@ -37,6 +30,7 @@ export const StatTile = ({
     <div
       className={cn(
         'mt-3 font-display text-3xl leading-none font-semibold tabular',
+        tone === 'default' && typeof value === 'number' && 'text-gradient',
         tone === 'success' && 'text-success',
         tone === 'warning' && 'text-warning',
         tone === 'danger' && 'text-danger',

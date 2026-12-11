@@ -1,5 +1,6 @@
 export const tr = {
   common: {
+    live: 'Canlı',
     actions: 'İşlemler',
     cancel: 'Vazgeç',
     close: 'Kapat',
@@ -54,6 +55,15 @@ export const tr = {
     greeting: 'Merhaba, {{name}}',
     areaTitle: 'Bölgeni bul',
     areaText: 'İl, ilçe ya da mahalleni adıyla ara veya listeden adım adım seç.',
+    city: {
+      open: 'Açık sinyal',
+      weekly: 'Son 7 günde ilk görülen',
+      resolved: 'Çözülen',
+      live: 'Son sinyaller',
+      explore: 'Haritada keşfet',
+      responded: 'Kurum yanıtı',
+      respondedText: 'Bir kurumun ele aldığı sinyallerin oranı.',
+    },
     area: {
       open: 'Açık sinyal',
       topCategories: 'En çok bildirilen',

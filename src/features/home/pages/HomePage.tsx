@@ -8,6 +8,7 @@ import { useCurrentUserName } from '@/features/auth/queries';
 import { CategoryGrid } from '@/features/categories/components/CategoryGrid';
 import { OverviewCards } from '@/features/me/components/OverviewCards';
 import { AreaSignals } from '../components/AreaSignals';
+import { CityBento } from '../components/CityBento';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { SectionTitle } from '@/shared/ui/States';
@@ -26,6 +27,8 @@ export default function HomePage() {
         <h1 className="font-display text-3xl font-semibold">{t('home.greeting', { name })}</h1>
         <CitySelect className="min-w-52" />
       </div>
+
+      <CityBento city={city} />
 
       <OverviewCards />
 

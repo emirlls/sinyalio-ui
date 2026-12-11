@@ -2,6 +2,7 @@ import type { Translation } from './tr';
 
 export const en: Translation = {
   common: {
+    live: 'Live',
     actions: 'Actions',
     cancel: 'Cancel',
     close: 'Close',
@@ -56,6 +57,15 @@ export const en: Translation = {
     greeting: 'Hello, {{name}}',
     areaTitle: 'Find your area',
     areaText: 'Search a city, district or neighbourhood by name, or pick it step by step from the lists.',
+    city: {
+      open: 'Open signals',
+      weekly: 'First seen in the last 7 days',
+      resolved: 'Resolved',
+      live: 'Latest signals',
+      explore: 'Explore on the map',
+      responded: 'Institution response',
+      respondedText: 'Share of signals an institution has taken up.',
+    },
     area: {
       open: 'Open signals',
       topCategories: 'Most reported',

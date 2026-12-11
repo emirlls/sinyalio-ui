@@ -26,7 +26,7 @@ const navItemClass = ({ isActive }: { isActive: boolean }) =>
   cn(
     'group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-[background,color] duration-200 [&_svg]:size-[18px] [&_svg]:transition-transform',
     isActive
-      ? 'bg-primary-soft text-primary before:absolute before:inset-y-1.5 before:-left-3 before:w-1 before:animate-scale-in before:rounded-r-full before:bg-primary'
+      ? 'bg-[linear-gradient(90deg,var(--primary-soft),transparent)] text-foreground [&_svg]:text-primary before:absolute before:inset-y-1.5 before:-left-3 before:w-1 before:animate-scale-in before:rounded-r-full before:bg-accent-gradient'
       : 'text-muted hover:bg-surface-2 hover:text-foreground hover:[&_svg]:translate-x-0.5',
   );
 
@@ -191,7 +191,7 @@ export function AppShell() {
 
   return (
     <div className="min-h-dvh lg:pl-68">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-68 border-r border-border bg-surface lg:block">
+      <aside className="glass fixed inset-y-0 left-0 z-30 hidden w-68 border-r lg:block">
         <SidebarContent sections={sections} />
       </aside>
 
@@ -227,7 +227,7 @@ export function AppShell() {
 
       <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:py-10">
         {/* Keyed by path: each page enters once with the shared staggered rise. */}
-        <div key={location.pathname} className="stagger-in">
+        <div key={location.pathname} className="route-fade stagger-in">
           <Outlet />
         </div>
       </main>

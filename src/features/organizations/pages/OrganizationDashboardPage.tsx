@@ -4,10 +4,11 @@ import { useCategories } from '@/features/categories/queries';
 import { organizationPaths } from '@/shared/config/paths';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { ButtonLink } from '@/shared/ui/Button';
-import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
+import { BentoGrid } from '@/shared/ui/BentoGrid';
 import { PageLoader } from '@/shared/ui/Spinner';
 import { StatTile } from '@/shared/ui/StatTile';
 import { EmptyState, ErrorState } from '@/shared/ui/States';
+import { Tile } from '@/shared/ui/Tile';
 import { InsightValue } from '../components/InsightValue';
 import { TrendTable } from '../components/TrendTable';
 import { useOrganizationContext } from '../organizationContext';
@@ -53,66 +54,70 @@ export default function OrganizationDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <section aria-label={t('organization.summary.title')} className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <StatTile icon={<Layers />} label={t('organization.summary.total')} value={value(s.total)} />
+      <BentoGrid aria-label={t('organization.summary.title')} className="grid-cols-2 lg:grid-cols-5">
+        <StatTile
+          icon={<Layers />}
+          label={t('organization.summary.total')}
+          value={value(s.total)}
+          className="rise-in"
+        />
         <StatTile
           icon={<Hourglass />}
           label={t('organization.summary.open')}
           value={value(s.open)}
           tone={tone(s.open, 'warning')}
+          className="rise-in"
         />
         <StatTile
           icon={<Sparkles />}
           label={t('organization.summary.newThisWeek')}
           value={value(s.newThisWeek)}
+          className="rise-in"
         />
         <StatTile
           icon={<CalendarClock />}
           label={t('organization.summary.longRunning')}
           value={value(s.longRunning)}
           tone={tone(s.longRunning, 'danger')}
+          className="rise-in"
         />
         <StatTile
           icon={<CircleCheck />}
           label={t('organization.summary.resolved')}
           value={value(s.resolved)}
           tone={tone(s.resolved, 'success')}
+          className="rise-in"
         />
-      </section>
+      </BentoGrid>
       <p className="text-xs text-muted">{t('organization.privacyNote', { count: s.minGroupSize })}</p>
-      <div className="space-y-6">
-        <Card>
-          <CardHeader title={t('organization.trend.title')} description={t('organization.trend.text')} />
-          <CardContent>
-            {trend.isPending ? (
-              <PageLoader />
-            ) : trend.isError ? (
-              <ErrorState error={trend.error} onRetry={() => trend.refetch()} />
-            ) : (
-              <TrendTable trend={trend.data} minGroupSize={s.minGroupSize} />
-            )}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader title={t('organization.summary.byCategory')} />
-          <CardContent>
-            {byCategory.length === 0 ? (
-              <p className="text-sm text-muted">{t('organization.trend.empty')}</p>
-            ) : (
-              <ul className="divide-y divide-border">
-                {byCategory.map((c) => (
-                  <li key={c.categoryId} className="flex items-center justify-between gap-3 py-2.5 text-sm">
-                    <span>{nameOf(c.categoryId)}</span>
-                    <span className="font-display text-base font-semibold tabular-nums">
-                      <InsightValue cell={c.signals} minGroupSize={s.minGroupSize} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
-      </div>
+      <BentoGrid>
+        <Tile span={3} label={t('organization.trend.title')}>
+          <p className="mb-3 text-sm text-muted">{t('organization.trend.text')}</p>
+          {trend.isPending ? (
+            <PageLoader />
+          ) : trend.isError ? (
+            <ErrorState error={trend.error} onRetry={() => trend.refetch()} />
+          ) : (
+            <TrendTable trend={trend.data} minGroupSize={s.minGroupSize} />
+          )}
+        </Tile>
+        <Tile label={t('organization.summary.byCategory')}>
+          {byCategory.length === 0 ? (
+            <p className="text-sm text-muted">{t('organization.trend.empty')}</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {byCategory.map((c) => (
+                <li key={c.categoryId} className="flex items-center justify-between gap-3 py-2.5 text-sm">
+                  <span>{nameOf(c.categoryId)}</span>
+                  <span className="font-display text-base font-semibold tabular-nums">
+                    <InsightValue cell={c.signals} minGroupSize={s.minGroupSize} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Tile>
+      </BentoGrid>
     </div>
   );
 }

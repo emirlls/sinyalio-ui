@@ -2,10 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 
 export const Card = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
-  <div
-    className={cn('rounded-[1.25rem] border border-border bg-surface shadow-card', className)}
-    {...props}
-  />
+  <div className={cn('tile', className)} {...props} />
 );
 
 interface CardHeaderProps {

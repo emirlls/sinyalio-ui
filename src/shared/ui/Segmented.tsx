@@ -31,7 +31,9 @@ export const Segmented = <T extends string | number>({
           onClick={() => onChange(option.value)}
           className={cn(
             'inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition',
-            active ? 'bg-surface text-foreground shadow-card' : 'text-muted hover:text-foreground',
+            active
+              ? 'bg-accent-gradient text-primary-foreground shadow-card'
+              : 'text-muted hover:text-foreground',
           )}
         >
           {option.label}

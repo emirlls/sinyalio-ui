@@ -15,7 +15,7 @@ const badgeVariants = cva(
         danger: 'bg-danger-soft text-danger',
         info: 'bg-info-soft text-info',
         outline: 'border border-border text-muted',
-        solid: 'bg-primary text-primary-foreground',
+        solid: 'bg-accent-gradient text-primary-foreground',
       },
     },
     defaultVariants: { tone: 'neutral' },
