@@ -30,6 +30,11 @@ export const ModerationPermissions = {
   Manage: name('Moderation', 'Manage'),
 } as const;
 
+/** The platform dashboard (administrators only). */
+export const PlatformPermissions = {
+  Dashboard: name('Platform', 'Dashboard'),
+} as const;
+
 export const CategoryPermissions = {
   Default: name('Categories', 'Default'),
   Manage: name('Categories', 'Manage'),
@@ -75,6 +80,7 @@ export type PermissionName =
   | ValuesOf<typeof SignalPermissions>
   | ValuesOf<typeof ModerationPermissions>
   | ValuesOf<typeof CategoryPermissions>
+  | ValuesOf<typeof PlatformPermissions>
   | ValuesOf<typeof PrivacyPermissions>
   | ValuesOf<typeof OrganizationPermissions>
   | ValuesOf<typeof OrganizationMemberPermissions>

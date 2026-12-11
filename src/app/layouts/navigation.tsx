@@ -1,6 +1,7 @@
 import {
   Bell,
   Building2,
+  Gauge,
   Landmark,
   ClipboardList,
   House,
@@ -19,6 +20,7 @@ import {
   CategoryPermissions,
   ModerationPermissions,
   OrganizationPermissions,
+  PlatformPermissions,
   ReportPermissions,
   SignalPermissions,
 } from '@/shared/domain/permissions';
@@ -78,6 +80,9 @@ export function useNavigation(): NavSection[] {
   }
   if (organizations.data?.length) {
     main.push({ to: paths.organization, label: t('nav.organization'), icon: <Landmark /> });
+  }
+  if (hasAll(PlatformPermissions.Dashboard)) {
+    main.push({ to: paths.platformDashboard, label: t('nav.platformDashboard'), icon: <Gauge /> });
   }
   if (hasAll(OrganizationPermissions.Provision)) {
     main.push({

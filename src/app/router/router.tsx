@@ -4,6 +4,7 @@ import {
   CategoryPermissions,
   ModerationPermissions,
   OrganizationPermissions,
+  PlatformPermissions,
   ReportPermissions,
   SignalPermissions,
 } from '@/shared/domain/permissions';
@@ -163,6 +164,15 @@ export const router = createBrowserRouter([
                         element: page(() => import('@/features/organizations/pages/OrganizationMembersPage')),
                       },
                     ],
+                  },
+                ],
+              },
+              {
+                element: <RequirePermission permission={PlatformPermissions.Dashboard} />,
+                children: [
+                  {
+                    path: '/admin',
+                    element: page(() => import('@/features/platform/pages/PlatformDashboardPage')),
                   },
                 ],
               },

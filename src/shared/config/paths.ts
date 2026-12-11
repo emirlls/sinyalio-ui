@@ -15,6 +15,7 @@ export const paths = {
   explore: '/explore',
   organization: '/organization',
   platformOrganizations: '/platform/organizations',
+  platformDashboard: '/admin',
 } as const;
 
 /** The organization panel's pages. */
