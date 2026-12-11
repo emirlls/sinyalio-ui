@@ -10,7 +10,7 @@ import { Button } from '@/shared/ui/Button';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { Field, Textarea } from '@/shared/ui/Form';
 import { PageLoader } from '@/shared/ui/Spinner';
-import { confirmationOptions } from '../model/confirmation';
+import { answersFor } from '../model/confirmation';
 import { useConfirmSignal, useFollowSignal, useMyParticipation, useRemoveConfirmation } from '../queries';
 import { CONFIRMATION_COMMENT_MAX_LENGTH, type ConfirmationType, type MySignalParticipation } from '../types';
 
@@ -49,6 +49,7 @@ function ConfirmationForm({ signalId, mine }: { signalId: string; mine: MySignal
   const confirm = useConfirmSignal(signalId);
   const remove = useRemoveConfirmation(signalId);
   const busy = confirm.isPending || remove.isPending;
+  const options = answersFor(mine.isReporter);
 
   const send = () => {
     if (choice === null) return;
@@ -60,8 +61,13 @@ function ConfirmationForm({ signalId, mine }: { signalId: string; mine: MySignal
 
   return (
     <div className="space-y-4">
-      <div role="radiogroup" aria-label={t('signals.participation.title')} className="grid grid-cols-2 gap-2">
-        {confirmationOptions.map((option) => {
+      {mine.isReporter && <p className="text-sm text-muted">{t('signals.participation.reporterNote')}</p>}
+      <div
+        role="radiogroup"
+        aria-label={t('signals.participation.title')}
+        className={cn('grid gap-2', options.length > 1 && 'grid-cols-2')}
+      >
+        {options.map((option) => {
           const selected = choice === option.type;
           return (
             <button

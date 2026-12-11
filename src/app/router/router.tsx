@@ -155,6 +155,19 @@ export const router = createBrowserRouter([
                   },
                 ],
               },
+              {
+                element: <RequirePermission permission={PlatformPermissions.Users} />,
+                children: [
+                  {
+                    path: '/admin/users',
+                    element: page(() => import('@/features/platform/pages/PlatformUsersPage')),
+                  },
+                  {
+                    path: '/admin/users/:id',
+                    element: page(() => import('@/features/platform/pages/PlatformUserPage')),
+                  },
+                ],
+              },
               { path: '*', element: <NotFoundPage /> },
             ],
           },

@@ -73,6 +73,8 @@ export interface MySignalParticipation {
   confirmation: ConfirmationType | null;
   confirmedObservedAt: string | null;
   following: boolean;
+  /** One of my reports is in this signal: "resolved" is the only answer I can give. */
+  isReporter: boolean;
 }
 
 export interface ConfirmSignal {

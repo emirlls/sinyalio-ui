@@ -9,6 +9,7 @@ import {
   Shapes,
   ShieldCheck,
   SlidersHorizontal,
+  Users,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -84,7 +85,10 @@ export function useNavigation(): NavSection[] {
     main.push({ to: paths.matching, label: t('nav.matching'), icon: <SlidersHorizontal /> });
   }
   if (hasAll(PlatformPermissions.Dashboard)) {
-    main.push({ to: paths.platformDashboard, label: t('nav.platformDashboard'), icon: <Gauge /> });
+    main.push({ to: paths.platformDashboard, label: t('nav.platformDashboard'), icon: <Gauge />, end: true });
+  }
+  if (hasAll(PlatformPermissions.Users)) {
+    main.push({ to: paths.platformUsers, label: t('nav.platformUsers'), icon: <Users /> });
   }
   return [
     { key: 'main', items: main },

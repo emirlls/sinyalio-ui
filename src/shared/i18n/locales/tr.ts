@@ -22,6 +22,7 @@ export const tr = {
   },
   nav: {
     platformDashboard: 'Platform paneli',
+    platformUsers: 'Kullanıcılar',
     home: 'Ana sayfa',
     newReport: 'Sorun bildir',
     explore: 'Keşfet',
@@ -48,6 +49,72 @@ export const tr = {
       title: 'Tek başına bir şikâyet değil, birlikte bir sinyal.',
       text: 'Yanmayan sokak lambası, sık kesilen internet, gecikip duran otobüs… Sorunu konumuyla bildir; aynı yerde aynı sorunu yaşayanların bildirimleri birleşip kanıtıyla görünen bir sinyale dönüşsün.',
       note: 'Bildirimlerde tam adresin paylaşılmaz; konum yaklaşık olarak gösterilir.',
+    },
+    visual: {
+      label: 'Farklı kişilerin bildirimleri haritada tek bir sinyalde birleşiyor',
+      cardTitle: 'Sürekli elektrik kesintisi',
+      cardStatus: 'Aktif',
+      cardMeta: '7 bildirim, 8 kişi doğruladı',
+    },
+    steps: {
+      title: 'Nasıl çalışır?',
+      report: {
+        title: 'Sorunu bildir',
+        text: 'Gördüğün sorunu haritada işaretle, kısaca anlat ve kategorisini seç. İstersen fotoğraf da ekleyebilirsin.',
+      },
+      join: {
+        title: 'Bildirimler birleşir',
+        text: 'Aynı yerde aynı sorunu yaşayanların bildirimleri tek bir sinyalde toplanır; kaç kişinin etkilendiği görünür.',
+      },
+      follow: {
+        title: 'Birlikte takip et',
+        text: '“Ben de yaşıyorum” ya da “çözüldü” diyerek sinyalin durumunu birlikte belirleyin; değiştiğinde haber al.',
+      },
+    },
+    heat: {
+      title: 'Sorunların yoğunlaştığı yerleri gör',
+      text: 'Isı görünümü, bildirimlerin biriktiği bölgeleri renkle gösterir. Hangi mahallede hangi sorunun büyüdüğünü tek bakışta fark edersin.',
+      points: {
+        filter: 'Şehre, kategoriye ve zaman aralığına göre filtrele.',
+        toggle: 'Nokta ve ısı görünümü arasında tek dokunuşla geç.',
+        zoom: 'Yakınlaştıkça ısı katmanı yerini tek tek sinyallere bırakır.',
+      },
+      cta: 'Isı haritasını aç',
+      low: 'Az',
+      high: 'Yoğun',
+      visualLabel: 'Sorunların yoğunlaştığı bölgeleri renkle gösteren örnek ısı haritası',
+    },
+    features: {
+      title: 'Neler yapabilirsin?',
+      text: 'Sinyalio resmî bir başvuru kanalı değil; mahallendeki sorunları herkesin görebileceği ortak bir haritada toplar.',
+      map: {
+        title: 'Haritada keşfet',
+        text: 'Şehrindeki açık ve çözülen sinyalleri kategori ve zamana göre filtrele.',
+      },
+      live: {
+        title: 'Canlı güncelleme',
+        text: 'Açık sayfalar yeni bildirimler ve durum değişiklikleriyle anında yenilenir.',
+      },
+      categories: {
+        title: 'Her tür sorun',
+        text: 'Ulaşım, yol, aydınlatma, internet, temizlik, gürültü, erişilebilirlik ve daha fazlası.',
+      },
+      follow: {
+        title: 'Takip ve bildirim',
+        text: 'Takip ettiğin sinyallerin durumu değişince uygulama içinde ve e-postayla haber al.',
+      },
+      privacy: {
+        title: 'Gizlilik önce gelir',
+        text: 'Kimliğin ve tam adresin paylaşılmaz; konum yaklaşık olarak gösterilir.',
+      },
+      moderation: {
+        title: 'Güvenilir içerik',
+        text: 'Otomatik tarama ve moderasyon, kişisel veri ve hakaret içeren bildirimleri ayıklar.',
+      },
+    },
+    closing: {
+      title: 'Mahallendeki sorunu ilk sen görünür kıl.',
+      text: 'Hesap oluşturmak ücretsiz; haritayı keşfetmek için hesap bile gerekmez.',
     },
     osmAttribution: 'Harita verileri © OpenStreetMap katkıcıları',
   },
@@ -444,6 +511,8 @@ export const tr = {
       },
       comment: 'Not (isteğe bağlı)',
       commentHint: 'Notun herkese açık gösterilmez.',
+      reporterNote:
+        'Bu sinyalde senin bildirimin de var. Sorun giderildiyse “Sorun çözüldü” diyerek haber verebilirsin.',
       send: 'Yanıtımı gönder',
       update: 'Yanıtımı güncelle',
       remove: 'Yanıtımı geri al',
@@ -572,6 +641,28 @@ export const tr = {
     forbiddenText: 'Bu bölüm için gereken yetki hesabında tanımlı değil.',
     errorTitle: 'Beklenmeyen bir hata oluştu',
     errorText: 'Sayfayı yenilemeyi dene. Sorun sürerse biraz sonra tekrar gel.',
+  },
+  platformUsers: {
+    title: 'Kullanıcılar',
+    text: 'Platformdaki tüm hesaplar ve açtıkları bildirimler. Bu sayfayı yalnızca yöneticiler görebilir.',
+    search: 'Ad, kullanıcı adı veya e-posta ara',
+    empty: 'Aramana uyan kullanıcı yok.',
+    inactive: 'Pasif',
+    unconfirmed: 'E-posta doğrulanmadı',
+    reportCount_one: '{{count}} bildirim',
+    reportCount_other: '{{count}} bildirim',
+    joined: 'Katılma: {{date}}',
+    roles: { admin: 'Yönetici', moderator: 'Moderatör', citizen: 'Vatandaş' },
+    facts: {
+      userName: 'Kullanıcı adı',
+      email: 'E-posta',
+      joined: 'Katılma tarihi',
+      reports: 'Bildirim sayısı',
+    },
+    reportsTitle: 'Bildirimleri',
+    noReports: 'Bu kullanıcının henüz bildirimi yok.',
+    viewSignal: 'Sinyali aç',
+    createdAt: 'Oluşturma: {{time}}',
   },
   platformDashboard: {
     text: 'Platformun tamamı: etkinlik, sorunların yeri, moderasyon ve vatandaş oyları.',

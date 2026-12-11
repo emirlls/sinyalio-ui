@@ -15,6 +15,7 @@ export const paths = {
   categories: '/categories',
   explore: '/explore',
   platformDashboard: '/admin',
+  platformUsers: '/admin/users',
 } as const;
 
 export const reportPath = (id: string) => `/reports/${id}`;
@@ -22,6 +23,7 @@ export const editReportPath = (id: string) => `/reports/${id}/edit`;
 /** The "signals I took part in" tab of the following page. */
 export const confirmedSignalsPath = `${paths.following}?tab=confirmed`;
 export const signalPath = (id: string) => `/signals/${id}`;
+export const platformUserPath = (id: string) => `/admin/users/${id}`;
 export const moderationReportPath = (id: string) => `/moderation/${id}`;
 
 /** Builds /login?returnUrl=… so the user comes back to where they were. */

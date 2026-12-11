@@ -24,6 +24,7 @@ export const en: Translation = {
   },
   nav: {
     platformDashboard: 'Platform dashboard',
+    platformUsers: 'Users',
     home: 'Home',
     newReport: 'Report a problem',
     explore: 'Explore',
@@ -50,6 +51,72 @@ export const en: Translation = {
       title: 'Not a lone complaint, a shared signal.',
       text: 'A street light that stays dark, internet that keeps dropping, a bus that is always late… Report it with its location; reports of the same problem in the same place from different people join into one signal, with the evidence in view.',
       note: 'Your exact address is never shown; locations are displayed approximately.',
+    },
+    visual: {
+      label: 'Reports from different people join into one signal on the map',
+      cardTitle: 'Constant power cuts',
+      cardStatus: 'Active',
+      cardMeta: '7 reports, confirmed by 8 people',
+    },
+    steps: {
+      title: 'How it works',
+      report: {
+        title: 'Report the problem',
+        text: 'Mark what you saw on the map, describe it briefly and pick a category. You can add a photo too.',
+      },
+      join: {
+        title: 'Reports join up',
+        text: 'Reports of the same problem in the same place come together in one signal, so you can see how many people it affects.',
+      },
+      follow: {
+        title: 'Follow it together',
+        text: 'Say “me too” or “it’s fixed” to decide the signal’s status together, and hear about it when it changes.',
+      },
+    },
+    heat: {
+      title: 'See where problems pile up',
+      text: 'The heat view colours the areas where reports gather, so you can tell at a glance which problem is growing in which neighbourhood.',
+      points: {
+        filter: 'Filter by city, category and time range.',
+        toggle: 'Switch between points and heat with one tap.',
+        zoom: 'Zoom in and the heat layer gives way to individual signals.',
+      },
+      cta: 'Open the heat map',
+      low: 'Few',
+      high: 'Many',
+      visualLabel: 'Sample heat map colouring the areas where problems cluster',
+    },
+    features: {
+      title: 'What you can do',
+      text: 'Sinyalio is not an official complaints channel; it gathers the problems around you on a shared map everyone can see.',
+      map: {
+        title: 'Explore the map',
+        text: 'Filter open and resolved signals in your city by category and time.',
+      },
+      live: {
+        title: 'Live updates',
+        text: 'Open pages refresh as soon as new reports or status changes arrive.',
+      },
+      categories: {
+        title: 'Every kind of problem',
+        text: 'Transport, roads, lighting, internet, cleaning, noise, accessibility and more.',
+      },
+      follow: {
+        title: 'Follow and get notified',
+        text: 'Hear in the app and by e-mail when a signal you follow changes.',
+      },
+      privacy: {
+        title: 'Privacy first',
+        text: 'Your identity and exact address are never shown; locations are approximate.',
+      },
+      moderation: {
+        title: 'Content you can trust',
+        text: 'Automatic screening and moderation filter out personal data and abuse.',
+      },
+    },
+    closing: {
+      title: 'Be the first to make a problem around you visible.',
+      text: 'Creating an account is free, and you do not even need one to explore the map.',
     },
     osmAttribution: 'Map data © OpenStreetMap contributors',
   },
@@ -447,6 +514,8 @@ export const en: Translation = {
         notExperienced: 'I don’t have this problem',
       },
       comment: 'Note (optional)',
+      reporterNote:
+        'One of your reports is in this signal. If the problem has been fixed, let others know by choosing “It has been fixed”.',
       commentHint: 'Your note is never shown publicly.',
       send: 'Send my answer',
       update: 'Update my answer',
@@ -575,6 +644,23 @@ export const en: Translation = {
     forbiddenText: 'Your account does not have the permission this section needs.',
     errorTitle: 'Something unexpected happened',
     errorText: 'Try reloading the page. If it keeps happening, come back a little later.',
+  },
+  platformUsers: {
+    title: 'Users',
+    text: 'Every account on the platform and the reports it opened. Only administrators can see this page.',
+    search: 'Search by name, user name or e-mail',
+    empty: 'No user matches your search.',
+    inactive: 'Inactive',
+    unconfirmed: 'E-mail not confirmed',
+    reportCount_one: '{{count}} report',
+    reportCount_other: '{{count}} reports',
+    joined: 'Joined {{date}}',
+    roles: { admin: 'Administrator', moderator: 'Moderator', citizen: 'Citizen' },
+    facts: { userName: 'User name', email: 'E-mail', joined: 'Joined', reports: 'Reports' },
+    reportsTitle: 'Reports',
+    noReports: 'This user has no reports yet.',
+    viewSignal: 'Open signal',
+    createdAt: 'Created {{time}}',
   },
   platformDashboard: {
     text: 'The whole platform: activity, where problems are, moderation and citizens’ votes.',
