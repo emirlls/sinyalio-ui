@@ -24,3 +24,8 @@ npm-debug.log*
 *.tar.gz
 *.tgz
 sinyalio-secrets*
+
+# Notes, plans and tool settings stay on the developer's machine.
+*.md
+!/README.md
+.claude/
