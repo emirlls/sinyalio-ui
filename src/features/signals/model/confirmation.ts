@@ -10,5 +10,14 @@ export const confirmationOptions: { type: ConfirmationType; key: ConfirmationKey
   { type: ConfirmationType.NotExperienced, key: 'notExperienced', supports: false },
 ];
 
+/**
+ * The answers a person may give. Someone whose own report is in the signal already counts as affected, so the API
+ * only lets them say it is resolved.
+ */
+export const answersFor = (isReporter: boolean) =>
+  isReporter
+    ? confirmationOptions.filter((option) => option.type === ConfirmationType.Resolved)
+    : confirmationOptions;
+
 export const confirmationKey = (type: ConfirmationType) =>
   confirmationOptions.find((option) => option.type === type)!.key;

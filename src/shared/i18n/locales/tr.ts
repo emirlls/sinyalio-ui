@@ -510,6 +510,8 @@ export const tr = {
       },
       comment: 'Not (isteğe bağlı)',
       commentHint: 'Notun herkese açık gösterilmez.',
+      reporterNote:
+        'Bu sinyalde senin bildirimin de var. Sorun giderildiyse “Sorun çözüldü” diyerek haber verebilirsin.',
       send: 'Yanıtımı gönder',
       update: 'Yanıtımı güncelle',
       remove: 'Yanıtımı geri al',

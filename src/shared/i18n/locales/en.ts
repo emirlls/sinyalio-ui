@@ -513,6 +513,8 @@ export const en: Translation = {
         notExperienced: 'I don’t have this problem',
       },
       comment: 'Note (optional)',
+      reporterNote:
+        'One of your reports is in this signal. If the problem has been fixed, let others know by choosing “It has been fixed”.',
       commentHint: 'Your note is never shown publicly.',
       send: 'Send my answer',
       update: 'Update my answer',
