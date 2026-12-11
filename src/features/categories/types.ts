@@ -15,3 +15,35 @@ export interface Category {
 export interface CategoryGroup extends Category {
   children: Category[];
 }
+
+/** A category as administrators keep it: both names, and hidden ones too (CategoryAdminDto). */
+export interface CategoryAdmin {
+  id: string;
+  parentId: string | null;
+  slug: string;
+  name: string;
+  nameEn: string | null;
+  icon: string;
+  isSensitive: boolean;
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export interface CategoryText {
+  name: string;
+  nameEn: string | null;
+  icon: string;
+  isSensitive: boolean;
+}
+
+export interface CreateCategory extends CategoryText {
+  /** The top-level category a subcategory goes under; null for a new top-level one. */
+  parentId: string | null;
+}
+
+export interface UpdateCategory extends CategoryText {
+  sortOrder: number;
+}
+
+/** The API's limits (CategoryConstants). */
+export const CategoryLimits = { nameMax: 64 } as const;

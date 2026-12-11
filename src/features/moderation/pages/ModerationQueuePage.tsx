@@ -17,6 +17,7 @@ import { PageLoader } from '@/shared/ui/Spinner';
 import { EmptyState, ErrorState, PageHeader } from '@/shared/ui/States';
 import { ScreeningReasonChips } from '../components/ScreeningReasonChips';
 import { useModerationQueue, type QueueFilter } from '../queries';
+import { shortAreaPath } from '@/features/areas/model/shortAreaPath';
 import { ModerationDecision, ModerationQueueView } from '../types';
 
 const viewKey = (view: ModerationQueueView) =>
@@ -112,7 +113,9 @@ export default function ModerationQueuePage() {
                   )}
                 </div>
                 <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-muted">
-                  <span className="truncate">{item.areaPath}</span>
+                  <span className="truncate" title={item.areaPath}>
+                    {shortAreaPath(item.areaPath)}
+                  </span>
                   <span>
                     ·{' '}
                     {item.resolvedAt && filter.view !== ModerationQueueView.NeedsReview

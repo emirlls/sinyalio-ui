@@ -7,7 +7,7 @@ import { useIsAuthenticated } from '@/features/auth/queries';
 import { useCategories } from '@/features/categories/queries';
 import { DEFAULT_PAGE_SIZE } from '@/shared/api/types';
 import { loginWithReturn, paths } from '@/shared/config/paths';
-import { ReportPermissions, SignalPermissions } from '@/shared/domain/permissions';
+import { ModerationPermissions, ReportPermissions, SignalPermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDate, formatDateTime } from '@/shared/lib/datetime';
 import { MapView } from '@/shared/map/MapView';
@@ -16,6 +16,7 @@ import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { Pagination } from '@/shared/ui/Pagination';
 import { PageLoader } from '@/shared/ui/Spinner';
 import { ErrorState, PageHeader } from '@/shared/ui/States';
+import { EditSignalTextDialog } from '../components/EditSignalTextDialog';
 import { FlagReportButton } from '../components/FlagReportButton';
 import { ParticipationCard } from '../components/ParticipationCard';
 import { SignalStatusBadge } from '../components/SignalStatusBadge';
@@ -46,6 +47,11 @@ function SignalDetail({ signal }: { signal: Signal }) {
           </span>
         }
         back={{ to: paths.explore, label: t('signals.back') }}
+        actions={
+          <Can permission={ModerationPermissions.Manage}>
+            <EditSignalTextDialog signal={signal} />
+          </Can>
+        }
       />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="space-y-6">

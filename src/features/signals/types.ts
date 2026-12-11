@@ -87,3 +87,27 @@ export const CONFIRMATION_COMMENT_MAX_LENGTH = 500;
 
 /** SignalOptions.MaxMapResults: the most signals one map request returns. */
 export const MAX_MAP_RESULTS = 500;
+
+/** A moderator's wording of a signal (SignalConstants). */
+export interface UpdateSignalText {
+  title: string;
+  /** Empty clears it. */
+  summary: string | null;
+}
+
+export const SignalTextLimits = { titleMin: 5, titleMax: 120, summaryMax: 2000 } as const;
+
+/** An area's published signals in figures, counted over all of them (SignalAreaStatsDto). */
+export interface SignalAreaStats {
+  total: number;
+  open: number;
+  resolved: number;
+  /** "The problem is gone" votes on the area's signals. */
+  resolvedVotes: number;
+  /** Signals someone confirmed whose last sighting was in the past 7 days. */
+  confirmedThisWeek: number;
+  /** Signals first seen on each of the last 7 days (UTC), oldest first, today last. */
+  newPerDay: number[];
+  /** The three categories with the most signals, most first. */
+  topCategories: { categoryId: string; count: number }[];
+}

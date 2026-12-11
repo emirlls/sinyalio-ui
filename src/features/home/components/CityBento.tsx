@@ -7,7 +7,7 @@ import { useCities } from '@/features/areas/queries';
 import { SignalRow } from '@/features/signals/components/SignalList';
 import { SignalMap } from '@/features/signals/components/SignalMap';
 import { useMapMode } from '@/features/signals/model/mapMode';
-import { useSignals } from '@/features/signals/queries';
+import { useAreaStats, useSignals } from '@/features/signals/queries';
 import { paths, signalPath } from '@/shared/config/paths';
 import { BentoGrid } from '@/shared/ui/BentoGrid';
 import { CountUp } from '@/shared/ui/motion/CountUp';
@@ -15,9 +15,8 @@ import { Ring } from '@/shared/ui/Ring';
 import { Segmented } from '@/shared/ui/Segmented';
 import { Spark } from '@/shared/ui/Spark';
 import { Tile } from '@/shared/ui/Tile';
-import { summarizeArea } from '../model/areaSummary';
 import { citySignalsRequest } from '../model/cityRequest';
-import { summarizeCity } from '../model/citySummary';
+import { resolvedShare } from '../model/areaStats';
 
 const LIVE_COUNT = 4;
 const noop = () => undefined;
@@ -31,10 +30,14 @@ export function CityBento({ city }: { city: PreferredCity | null }) {
   const area = cities.data?.find((c) => c.id === city?.id) ?? null;
   const signals = useSignals(citySignalsRequest(city?.id ?? null));
   const items = useMemo(() => signals.data?.items ?? [], [signals.data]);
-  const facts = useMemo(() => {
-    const now = new Date();
-    return { ...summarizeArea(items, now), ...summarizeCity(items, now) };
-  }, [items]);
+  const stats = useAreaStats(city?.id ?? null).data;
+  const facts = {
+    open: stats?.open ?? 0,
+    weeklySpark: stats?.newPerDay ?? [0, 0, 0, 0, 0, 0, 0],
+    resolvedShare: stats ? resolvedShare(stats) : 0,
+    resolvedVotes: stats?.resolvedVotes ?? 0,
+    confirmedThisWeek: stats?.confirmedThisWeek ?? 0,
+  };
   const newest = useMemo(
     () => [...items].sort((a, b) => b.firstObservedAt.localeCompare(a.firstObservedAt)).slice(0, LIVE_COUNT),
     [items],

@@ -3,7 +3,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ChevronsUpDown, LogOut, Menu as MenuIcon, Settings, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import {
   useConfigurationFollowsToken,
   useCurrentUser,
@@ -20,6 +20,7 @@ import { cn } from '@/shared/lib/cn';
 import { Brand } from '@/shared/ui/Brand';
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from '@/shared/ui/Menu';
 import { LanguageSwitch, ThemeToggle } from '@/shared/ui/Preferences';
+import { isNavActive } from './navActive';
 import { useNavigation, type NavEntry, type NavSection } from './navigation';
 
 const navItemClass = ({ isActive }: { isActive: boolean }) =>
@@ -31,14 +32,24 @@ const navItemClass = ({ isActive }: { isActive: boolean }) =>
   );
 
 function NavSectionList({ section, onNavigate }: { section: NavSection; onNavigate?: () => void }) {
+  const { pathname } = useLocation();
   return (
     <div className="space-y-0.5">
       {section.title && <div className="px-3 pb-1.5 text-xs font-medium text-subtle">{section.title}</div>}
-      {section.items.map((item) => (
-        <NavLink key={item.to} to={item.to} end={item.end} className={navItemClass} onClick={onNavigate}>
-          {item.icon} {item.label}
-        </NavLink>
-      ))}
+      {section.items.map((item) => {
+        const isActive = isNavActive(item, pathname);
+        return (
+          <Link
+            key={item.to}
+            to={item.to}
+            aria-current={isActive ? 'page' : undefined}
+            className={navItemClass({ isActive })}
+            onClick={onNavigate}
+          >
+            {item.icon} {item.label}
+          </Link>
+        );
+      })}
     </div>
   );
 }
@@ -141,6 +152,7 @@ function SidebarContent({ sections, onNavigate }: { sections: NavSection[]; onNa
 /** Bottom tab bar on phones: thumb-reachable destinations, the active one marked by a pill behind its icon. */
 function MobileTabBar({ tabs, onOpenMenu }: { tabs: NavEntry[]; onOpenMenu: () => void }) {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
   const tabClass = ({ isActive }: { isActive: boolean }) =>
     cn(
       'flex min-w-0 flex-1 flex-col items-center gap-1 py-2 text-[0.6875rem] font-medium transition-colors',
@@ -157,16 +169,20 @@ function MobileTabBar({ tabs, onOpenMenu }: { tabs: NavEntry[]; onOpenMenu: () =
       aria-label={t('nav.mobileTabs')}
       className="glass fixed inset-x-0 bottom-0 z-30 flex border-t border-border px-1 pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      {tabs.map((tab) => (
-        <NavLink key={tab.to} to={tab.to} end={tab.end} className={tabClass}>
-          {({ isActive }) => (
-            <>
-              <span className={pill(isActive)}>{tab.icon}</span>
-              <span className="max-w-full truncate px-1">{tab.label}</span>
-            </>
-          )}
-        </NavLink>
-      ))}
+      {tabs.map((tab) => {
+        const isActive = isNavActive(tab, pathname);
+        return (
+          <Link
+            key={tab.to}
+            to={tab.to}
+            aria-current={isActive ? 'page' : undefined}
+            className={tabClass({ isActive })}
+          >
+            <span className={pill(isActive)}>{tab.icon}</span>
+            <span className="max-w-full truncate px-1">{tab.label}</span>
+          </Link>
+        );
+      })}
       <button type="button" onClick={onOpenMenu} className={tabClass({ isActive: false })}>
         <span className={pill(false)}>
           <MenuIcon />

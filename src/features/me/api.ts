@@ -9,6 +9,8 @@ export const meApi = {
   getOverview: () => api.get<MyOverview>(`${base}/overview`),
   getFollowedSignals: (params: PagedRequest) =>
     api.get<PagedResult<SignalSummary>>(`${base}/followed-signals`, { params }),
+  getConfirmedSignals: (params: PagedRequest) =>
+    api.get<PagedResult<SignalSummary>>(`${base}/confirmed-signals`, { params }),
   /** Everything the platform holds about the person, as stored. */
   getDataExport: () => api.get<unknown>(`${base}/data-export`),
   /** Cannot be undone; needs the current password. */

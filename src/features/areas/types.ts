@@ -18,6 +18,8 @@ export interface AreaBounds {
 export interface Area {
   id: string;
   parentId: string | null;
+  /** The province the area lies in (itself for a province). */
+  cityId: string | null;
   type: AreaType;
   name: string;
   /** The name with its parents, e.g. "Moda Mahallesi, Kadıköy, İstanbul". */

@@ -9,6 +9,8 @@ import type {
   Signal,
   SignalStatus,
   SignalSummary,
+  SignalAreaStats,
+  UpdateSignalText,
 } from './types';
 
 const base = `${SINYALIO_API}/signals`;
@@ -26,6 +28,9 @@ export interface SignalListRequest extends PagedRequest, Partial<BoundsQuery> {
 export const signalsApi = {
   getList: (params: SignalListRequest) => api.get<PagedResult<SignalSummary>>(base, { params }),
   get: (id: string) => api.get<Signal>(`${base}/${id}`),
+  getAreaStats: (areaId: string | null) =>
+    api.get<SignalAreaStats>(`${base}/area-stats`, { params: areaId ? { areaId } : {} }),
+  updateText: (id: string, body: UpdateSignalText) => api.put<Signal>(`${base}/${id}/text`, body),
   getReports: (id: string, params: PagedRequest) =>
     api.get<PagedResult<PublicSignalReport>>(`${base}/${id}/reports`, { params }),
   /** Flags a published report for a moderator; once per person. */

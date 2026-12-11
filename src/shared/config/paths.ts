@@ -12,12 +12,15 @@ export const paths = {
   following: '/following',
   moderation: '/moderation',
   matching: '/matching',
+  categories: '/categories',
   explore: '/explore',
   platformDashboard: '/admin',
 } as const;
 
 export const reportPath = (id: string) => `/reports/${id}`;
 export const editReportPath = (id: string) => `/reports/${id}/edit`;
+/** The "signals I took part in" tab of the following page. */
+export const confirmedSignalsPath = `${paths.following}?tab=confirmed`;
 export const signalPath = (id: string) => `/signals/${id}`;
 export const moderationReportPath = (id: string) => `/moderation/${id}`;
 

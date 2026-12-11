@@ -7,6 +7,7 @@ import { Field, Select } from '@/shared/ui/Form';
 import { SearchField } from '@/shared/ui/SearchField';
 import { useAreaChildren, useAreaSearch, useCities } from '../queries';
 import { AREA_SEARCH_MIN_LENGTH, AreaType, type Area } from '../types';
+import { pickerLists } from '../model/pickerLists';
 
 interface AreaPickerProps {
   value: Area | null;
@@ -33,12 +34,10 @@ export function AreaPicker({ value, onChange, initialCityId = null }: AreaPicker
 
   const choose = (area: Area | null) => {
     onChange(area);
-    if (area?.type === AreaType.City) {
-      setCityId(area.id);
-      setDistrictId(null);
-    } else if (area?.type === AreaType.District) {
-      setCityId(area.parentId);
-      setDistrictId(area.id);
+    const lists = pickerLists(area);
+    if (lists) {
+      setCityId(lists.cityId);
+      setDistrictId(lists.districtId);
     }
   };
 

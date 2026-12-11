@@ -129,6 +129,15 @@ export const router = createBrowserRouter([
                 ],
               },
               {
+                element: <RequirePermission permission={CategoryPermissions.Manage} />,
+                children: [
+                  {
+                    path: '/categories',
+                    element: page(() => import('@/features/categories/pages/CategoriesAdminPage')),
+                  },
+                ],
+              },
+              {
                 element: <RequirePermission permission={CategoryPermissions.Default} />,
                 children: [
                   {

@@ -1,5 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLogout } from '@/features/auth/queries';
+import { useNavigate } from 'react-router';
+import { paths } from '@/shared/config/paths';
 import { pageRequest } from '@/shared/api/types';
 import { meApi } from './api';
 import { downloadJson, exportFileName } from './model/exportFile';
@@ -13,6 +15,14 @@ export const useFollowedSignals = (page: number) =>
   useQuery({
     queryKey: ['signals', 'followed', page],
     queryFn: () => meApi.getFollowedSignals(pageRequest(page)),
+    placeholderData: keepPreviousData,
+  });
+
+/** Signals the person answered ("I experience this too" or "resolved"); under `signals` like the followed ones. */
+export const useConfirmedSignals = (page: number) =>
+  useQuery({
+    queryKey: ['signals', 'confirmed', page],
+    queryFn: () => meApi.getConfirmedSignals(pageRequest(page)),
     placeholderData: keepPreviousData,
   });
 
@@ -37,8 +47,13 @@ export const useDownloadMyData = () =>
 
 export const useDeleteAccount = () => {
   const logout = useLogout();
+  const navigate = useNavigate();
   return useMutation({
     mutationFn: (body: DeleteMyAccount) => meApi.deleteAccount(body),
-    onSuccess: () => logout(),
+    // Leaves the account page first: signed out on it, the guard would offer to sign back in to an account that is gone.
+    onSuccess: async () => {
+      await navigate(paths.explore, { replace: true });
+      await logout();
+    },
   });
 };

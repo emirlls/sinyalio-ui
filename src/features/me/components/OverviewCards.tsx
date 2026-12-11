@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { usePermissions } from '@/features/auth/queries';
-import { paths } from '@/shared/config/paths';
+import { confirmedSignalsPath, paths } from '@/shared/config/paths';
 import { ReportPermissions } from '@/shared/domain/permissions';
 import { useMyOverview } from '../queries';
 
@@ -40,6 +40,7 @@ export function OverviewCards() {
         value={o.followingCount}
       />
       <Tile
+        to={confirmedSignalsPath}
         icon={<MessageSquareCheck />}
         label={t('me.overview.confirmations')}
         value={o.confirmationCount}
