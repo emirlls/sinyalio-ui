@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 import { z } from 'zod';
-import { ReportLimits, ReportVisibility } from './types';
+import { ReportLimits } from './types';
 
 /** The API allows a little clock difference between the phone and the server. */
 const CLOCK_SKEW_MS = 5 * 60_000;
@@ -29,7 +29,6 @@ export const reportFormSchema = (t: TFunction) =>
       },
       t('reports.validation.observedAt', { days: ReportLimits.maxObservedAgeDays }),
     ),
-    visibility: z.enum(ReportVisibility),
     location: z
       .object({ latitude: z.number(), longitude: z.number() })
       .nullable()

@@ -85,7 +85,6 @@ export interface ReportSave extends GeoPoint {
   subCategoryId: string | null;
   /** ISO 8601, UTC. */
   observedAt: string;
-  visibility: ReportVisibility;
 }
 
 /** The API's limits (ReportConstants, ReportOptions defaults). */

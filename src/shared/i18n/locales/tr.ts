@@ -130,7 +130,8 @@ export const tr = {
     visibility: 'Görünürlük',
     visibilityPublic: 'Herkese açık',
     visibilityPrivate: 'Yalnızca yetkililer',
-    visibilityHint: 'Herkese açık bildirimler yaklaşık konumla gösterilir; tam konumun paylaşılmaz.',
+    publicNote:
+      'Bildirimler herkese açık yayınlanır; kimliğin ve tam konumun paylaşılmaz, yaklaşık konum gösterilir.',
     location: 'Konum',
     findArea: 'Haritayı bir yere götür',
     placeIn: 'İşaretlenen yer: {{path}}',

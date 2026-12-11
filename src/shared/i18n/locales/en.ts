@@ -132,7 +132,8 @@ export const en: Translation = {
     visibility: 'Visibility',
     visibilityPublic: 'Public',
     visibilityPrivate: 'Officials only',
-    visibilityHint: 'Public reports are shown at an approximate place; your exact location is never shared.',
+    publicNote:
+      'Reports are published for everyone; your identity and exact place are never shown, only an approximate location.',
     location: 'Place',
     findArea: 'Move the map to a place',
     placeIn: 'Marked place: {{path}}',

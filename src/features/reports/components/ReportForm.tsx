@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { MapPin, Save, TriangleAlert } from 'lucide-react';
+import { Globe, MapPin, Save, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -13,9 +13,8 @@ import { LocationPicker, type MapFocus } from '@/shared/map/LocationPicker';
 import { AREA_ZOOM } from '@/shared/map/mapStyle';
 import { Button } from '@/shared/ui/Button';
 import { Field, Input, Select, Textarea } from '@/shared/ui/Form';
-import { Segmented } from '@/shared/ui/Segmented';
 import type { StartPoint } from '../model/startPoint';
-import { ReportVisibility, type MyReport, type ReportSave } from '../types';
+import type { MyReport, ReportSave } from '../types';
 import { reportFormSchema, type ReportFormValues } from '../validation';
 
 interface ReportFormProps {
@@ -59,7 +58,6 @@ export function ReportForm({ report, start, pending, onSave }: ReportFormProps) 
       categoryId: report?.categoryId ?? '',
       subCategoryId: report?.subCategoryId ?? '',
       observedAt: toDateTimeLocalInput(report?.observedAt ?? new Date()),
-      visibility: report?.visibility ?? ReportVisibility.Public,
       location: report ? { latitude: report.latitude, longitude: report.longitude } : null,
     },
   });
@@ -89,7 +87,6 @@ export function ReportForm({ report, start, pending, onSave }: ReportFormProps) 
       categoryId: values.categoryId,
       subCategoryId: values.subCategoryId || null,
       observedAt: fromDateTimeLocalInput(values.observedAt)!,
-      visibility: values.visibility,
       latitude: values.location!.latitude,
       longitude: values.location!.longitude,
     });
@@ -143,23 +140,10 @@ export function ReportForm({ report, start, pending, onSave }: ReportFormProps) 
           <Field label={t('reports.observedAt')} error={errors.observedAt?.message}>
             <Input type="datetime-local" max={toDateTimeLocalInput(new Date())} {...register('observedAt')} />
           </Field>
-          <Field label={t('reports.visibility')} hint={t('reports.visibilityHint')}>
-            <Controller
-              control={control}
-              name="visibility"
-              render={({ field }) => (
-                <Segmented
-                  ariaLabel={t('reports.visibility')}
-                  value={field.value}
-                  onChange={field.onChange}
-                  options={[
-                    { value: ReportVisibility.Public, label: t('reports.visibilityPublic') },
-                    { value: ReportVisibility.Private, label: t('reports.visibilityPrivate') },
-                  ]}
-                />
-              )}
-            />
-          </Field>
+          <p className="flex items-start gap-2 self-end rounded-xl bg-surface-2/60 p-3 text-sm text-muted">
+            <Globe className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+            {t('reports.publicNote')}
+          </p>
         </div>
       </div>
 

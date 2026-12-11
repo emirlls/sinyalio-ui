@@ -15,7 +15,6 @@ const valid: ReportFormValues = {
   categoryId: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
   subCategoryId: '',
   observedAt: hoursAgo(2),
-  visibility: 0,
   location: { latitude: 39.7767, longitude: 30.5206 },
 };
 
