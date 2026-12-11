@@ -30,7 +30,7 @@ export const Segmented = <T extends string | number>({
           aria-selected={active}
           onClick={() => onChange(option.value)}
           className={cn(
-            'inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition',
+            'inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition',
             active
               ? 'bg-accent-gradient text-primary-foreground shadow-card'
               : 'text-muted hover:text-foreground',
