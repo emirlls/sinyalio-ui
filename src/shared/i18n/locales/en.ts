@@ -56,6 +56,14 @@ export const en: Translation = {
     greeting: 'Hello, {{name}}',
     areaTitle: 'Find your area',
     areaText: 'Search a city, district or neighbourhood by name, or pick it step by step from the lists.',
+    area: {
+      open: 'Open signals',
+      topCategories: 'Most reported',
+      confirmedThisWeek: 'Confirmed this week',
+      reportHere: 'Report a problem here',
+      emptyTitle: 'No signals in this area yet',
+      emptyText: 'If you see a problem here, be the first to report it.',
+    },
   },
   areas: {
     city: 'City',
@@ -322,6 +330,7 @@ export const en: Translation = {
       'Problems people share, made visible. Places are approximate; nobody’s exact address is shown.',
     viewMap: 'Map',
     viewList: 'List',
+    mapMode: { label: 'Map view', points: 'Points', heat: 'Heat' },
     allCities: 'All of Türkiye',
     allCategories: 'All categories',
     filter: { open: 'Ongoing', resolved: 'Resolved', all: 'All' },

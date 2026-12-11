@@ -18,6 +18,7 @@ import { EmptyState, ErrorState, PageHeader } from '@/shared/ui/States';
 import type { SignalListRequest } from '../api';
 import { SignalList, SignalRow } from '../components/SignalList';
 import { SignalMap, type MapBounds } from '../components/SignalMap';
+import { useMapMode } from '../model/mapMode';
 import { areaBounds, boundsToQuery } from '../model/bounds';
 import { periodStart, statusesFor, type PeriodFilter, type StatusFilter } from '../model/signalStatus';
 import { useSignals } from '../queries';
@@ -43,6 +44,7 @@ export default function ExplorePage() {
   const [mapBounds, setMapBounds] = useState<BoundsQuery | null>(null);
   const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [mapMode, setMapMode] = useMapMode();
 
   const city = cities.data?.find((c) => c.id === cityId);
   const focus = city?.bounds ?? null;
@@ -151,7 +153,18 @@ export default function ExplorePage() {
               onBoundsChange={changeBounds}
               onSelect={setSelectedId}
               label={t('signals.exploreTitle')}
+              mode={mapMode}
               className="h-[min(68dvh,640px)] min-h-96"
+            />
+            <Segmented
+              value={mapMode}
+              onChange={setMapMode}
+              ariaLabel={t('signals.mapMode.label')}
+              className="glass absolute top-3 left-3"
+              options={[
+                { value: 'points', label: t('signals.mapMode.points') },
+                { value: 'heat', label: t('signals.mapMode.heat') },
+              ]}
             />
             {selected && (
               <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-border bg-surface p-4 shadow-pop sm:right-auto sm:w-96">

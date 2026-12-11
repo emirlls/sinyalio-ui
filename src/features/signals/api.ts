@@ -14,6 +14,8 @@ import type {
 const base = `${SINYALIO_API}/signals`;
 
 export interface SignalListRequest extends PagedRequest, Partial<BoundsQuery> {
+  /** Only this area and the areas inside it. */
+  areaId?: string;
   categoryId?: string;
   statuses?: SignalStatus[];
   /** Observed on or after (ISO). */

@@ -14,12 +14,15 @@ import { AREA_ZOOM } from '@/shared/map/mapStyle';
 import { Button } from '@/shared/ui/Button';
 import { Field, Input, Select, Textarea } from '@/shared/ui/Form';
 import { Segmented } from '@/shared/ui/Segmented';
+import type { StartPoint } from '../model/startPoint';
 import { ReportVisibility, type MyReport, type ReportSave } from '../types';
 import { reportFormSchema, type ReportFormValues } from '../validation';
 
 interface ReportFormProps {
   /** The draft being edited; a new report starts empty. */
   report?: MyReport;
+  /** Where a new report's map starts, e.g. from "Report a problem here". */
+  start?: StartPoint | null;
   pending: boolean;
   onSave: (values: ReportSave) => void;
 }
@@ -32,12 +35,14 @@ const zoomFor = (type: Area['type']) =>
       : AREA_ZOOM.city;
 
 /** What the problem is, when it was seen, and where (a pin on the map; the area search only moves the map). */
-export function ReportForm({ report, pending, onSave }: ReportFormProps) {
+export function ReportForm({ report, start, pending, onSave }: ReportFormProps) {
   const { t } = useTranslation();
   const categories = useCategories();
   const [city] = usePreferredCity();
   const [area, setArea] = useState<Area | null>(null);
-  const [focus, setFocus] = useState<MapFocus | null>(null);
+  const [focus, setFocus] = useState<MapFocus | null>(() =>
+    start ? { ...start, zoom: AREA_ZOOM.neighborhood } : null,
+  );
   const schema = useMemo(() => reportFormSchema(t), [t]);
 
   const {

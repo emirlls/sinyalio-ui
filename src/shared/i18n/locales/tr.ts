@@ -54,6 +54,14 @@ export const tr = {
     greeting: 'Merhaba, {{name}}',
     areaTitle: 'Bölgeni bul',
     areaText: 'İl, ilçe ya da mahalleni adıyla ara veya listeden adım adım seç.',
+    area: {
+      open: 'Açık sinyal',
+      topCategories: 'En çok bildirilen',
+      confirmedThisWeek: 'Bu hafta doğrulanan',
+      reportHere: 'Burada bir sorun bildir',
+      emptyTitle: 'Bu bölgede henüz sinyal yok',
+      emptyText: 'Burada bir sorun görürsen ilk bildiren sen ol.',
+    },
   },
   areas: {
     city: 'İl',
@@ -318,6 +326,7 @@ export const tr = {
     exploreText: 'Birlikte görünür olan sorunlar. Konumlar yaklaşıktır; kimsenin tam adresi paylaşılmaz.',
     viewMap: 'Harita',
     viewList: 'Liste',
+    mapMode: { label: 'Harita görünümü', points: 'Noktalar', heat: 'Isı' },
     allCities: 'Tüm Türkiye',
     allCategories: 'Tüm kategoriler',
     filter: { open: 'Süren', resolved: 'Çözülen', all: 'Tümü' },

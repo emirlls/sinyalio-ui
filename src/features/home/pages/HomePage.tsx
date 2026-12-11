@@ -7,6 +7,7 @@ import type { Area } from '@/features/areas/types';
 import { useCurrentUserName } from '@/features/auth/queries';
 import { CategoryGrid } from '@/features/categories/components/CategoryGrid';
 import { OverviewCards } from '@/features/me/components/OverviewCards';
+import { AreaSignals } from '../components/AreaSignals';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { SectionTitle } from '@/shared/ui/States';
@@ -37,6 +38,11 @@ export default function HomePage() {
             onChange={setArea}
             initialCityId={city?.id ?? null}
           />
+          {area && (
+            <div className="mt-6">
+              <AreaSignals area={area} />
+            </div>
+          )}
         </CardContent>
       </Card>
 

@@ -30,5 +30,6 @@ export const storageKeys = {
   staleBuildReload: 'sinyalio.staleBuildReload',
   preferredCity: 'sinyalio.city',
   cityPromptSkipped: 'sinyalio.cityPromptSkipped',
+  mapMode: 'sinyalio.mapMode',
   organization: 'sinyalio.organization',
 } as const;

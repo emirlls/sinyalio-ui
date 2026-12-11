@@ -1,5 +1,11 @@
 import type { FeatureCollection } from 'geojson';
-import type { GeoJSONSource, Map as MapLibreMap, MapLayerMouseEvent } from 'maplibre-gl';
+import type {
+  CircleLayerSpecification,
+  ExpressionSpecification,
+  GeoJSONSource,
+  Map as MapLibreMap,
+  MapLayerMouseEvent,
+} from 'maplibre-gl';
 import { useEffect, useRef } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { MAP_FONT_BOLD, themeColor } from '@/shared/map/mapStyle';
@@ -7,8 +13,17 @@ import { useMapLibre } from '@/shared/map/useMapLibre';
 import { SignalStatus, type SignalSummary } from '../types';
 
 const SOURCE = 'signals';
+/** Unclustered, so the heat weighs each signal rather than each cluster. */
+const HEAT_SOURCE = 'signals-heat';
 const CLUSTERS = 'signal-clusters';
+const CLUSTER_COUNT = 'signal-cluster-count';
 const POINTS = 'signal-points';
+const HEAT = 'signal-heat';
+const HEAT_POINTS = 'signal-heat-points';
+/** Between these zooms the heat fades out and the single points fade in. */
+const HEAT_FADE: [number, number] = [14, 15];
+
+export type SignalMapMode = 'points' | 'heat';
 
 export interface MapBounds {
   west: number;
@@ -24,6 +39,8 @@ interface SignalMapProps {
   onBoundsChange: (bounds: MapBounds) => void;
   onSelect: (id: string) => void;
   label: string;
+  /** Markers and clusters, or a heat map of how many people a problem affects. */
+  mode?: SignalMapMode;
   className?: string;
 }
 
@@ -32,8 +49,33 @@ const toFeatures = (signals: SignalSummary[]): FeatureCollection => ({
   features: signals.map((signal) => ({
     type: 'Feature',
     geometry: { type: 'Point', coordinates: [signal.longitude, signal.latitude] },
-    properties: { id: signal.id, status: signal.status, reportCount: signal.reportCount },
+    properties: {
+      id: signal.id,
+      status: signal.status,
+      reportCount: signal.reportCount,
+      contributorCount: signal.contributorCount,
+    },
   })),
+});
+
+/** A signal's marker: coloured by status, bigger with more reports, within reason. */
+const pointPaint = (primary: string): CircleLayerSpecification['paint'] => ({
+  'circle-color': [
+    'match',
+    ['get', 'status'],
+    SignalStatus.Active,
+    themeColor('--danger', '#d33'),
+    SignalStatus.Emerging,
+    themeColor('--info', '#2b7bd6'),
+    SignalStatus.Stabilizing,
+    themeColor('--warning', '#c80'),
+    SignalStatus.Resolved,
+    themeColor('--success', '#2a9d5c'),
+    primary,
+  ],
+  'circle-radius': ['interpolate', ['linear'], ['get', 'reportCount'], 1, 7, 10, 11, 50, 16],
+  'circle-stroke-width': 2,
+  'circle-stroke-color': '#ffffff',
 });
 
 /** Draws the signal layers once the style is ready; nearby signals gather into numbered clusters. */
@@ -45,6 +87,34 @@ function addLayers(map: MapLibreMap) {
     cluster: true,
     clusterRadius: 48,
     clusterMaxZoom: 15,
+  });
+  map.addSource(HEAT_SOURCE, { type: 'geojson', data: toFeatures([]) });
+  map.addLayer({
+    id: HEAT,
+    type: 'heatmap',
+    source: HEAT_SOURCE,
+    layout: { visibility: 'none' },
+    paint: {
+      // A signal weighs by the people it affects, capped at ten.
+      'heatmap-weight': ['/', ['min', ['get', 'contributorCount'], 10], 10],
+      // Few signals must still show: intensity and radius are generous, and colour starts at a low density.
+      'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 5, 1.5, HEAT_FADE[1], 4],
+      'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 5, 20, HEAT_FADE[1], 40],
+      'heatmap-color': [
+        'interpolate',
+        ['linear'],
+        ['heatmap-density'],
+        0,
+        'rgba(0,0,0,0)',
+        0.05,
+        themeColor('--info', '#2b7bd6'),
+        0.4,
+        themeColor('--warning', '#c80'),
+        0.8,
+        themeColor('--danger', '#d33'),
+      ],
+      'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], HEAT_FADE[0], 0.85, HEAT_FADE[1], 0],
+    },
   });
   map.addLayer({
     id: CLUSTERS,
@@ -60,7 +130,7 @@ function addLayers(map: MapLibreMap) {
     },
   });
   map.addLayer({
-    id: 'signal-cluster-count',
+    id: CLUSTER_COUNT,
     type: 'symbol',
     source: SOURCE,
     filter: ['has', 'point_count'],
@@ -72,27 +142,41 @@ function addLayers(map: MapLibreMap) {
     type: 'circle',
     source: SOURCE,
     filter: ['!', ['has', 'point_count']],
-    paint: {
-      'circle-color': [
-        'match',
-        ['get', 'status'],
-        SignalStatus.Active,
-        themeColor('--danger', '#d33'),
-        SignalStatus.Emerging,
-        themeColor('--info', '#2b7bd6'),
-        SignalStatus.Stabilizing,
-        themeColor('--warning', '#c80'),
-        SignalStatus.Resolved,
-        themeColor('--success', '#2a9d5c'),
-        primary,
-      ],
-      // Bigger with more reports, within reason.
-      'circle-radius': ['interpolate', ['linear'], ['get', 'reportCount'], 1, 7, 10, 11, 50, 16],
-      'circle-stroke-width': 2,
-      'circle-stroke-color': '#ffffff',
-    },
+    paint: pointPaint(primary),
+  });
+  const fadeIn: ExpressionSpecification = [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    HEAT_FADE[0],
+    0,
+    HEAT_FADE[1],
+    1,
+  ];
+  map.addLayer({
+    id: HEAT_POINTS,
+    type: 'circle',
+    source: HEAT_SOURCE,
+    layout: { visibility: 'none' },
+    paint: { ...pointPaint(primary), 'circle-opacity': fadeIn, 'circle-stroke-opacity': fadeIn },
   });
 }
+
+const POINT_LAYERS = [CLUSTERS, CLUSTER_COUNT, POINTS];
+const HEAT_LAYERS = [HEAT, HEAT_POINTS];
+
+/** Heat replaces the clusters; its own points appear only as the heat fades out. */
+function applyMode(map: MapLibreMap, mode: SignalMapMode) {
+  const heat = mode === 'heat';
+  POINT_LAYERS.forEach((layer) => map.setLayoutProperty(layer, 'visibility', heat ? 'none' : 'visible'));
+  HEAT_LAYERS.forEach((layer) => map.setLayoutProperty(layer, 'visibility', heat ? 'visible' : 'none'));
+}
+
+const setData = (map: MapLibreMap, signals: SignalSummary[]) => {
+  const features = toFeatures(signals);
+  (map.getSource(SOURCE) as GeoJSONSource).setData(features);
+  (map.getSource(HEAT_SOURCE) as GeoJSONSource).setData(features);
+};
 
 const boundsOf = (map: MapLibreMap): MapBounds => {
   const bounds = map.getBounds();
@@ -105,12 +189,20 @@ const boundsOf = (map: MapLibreMap): MapBounds => {
 };
 
 /** The explore map: clustered signal markers; reports the visible box as it moves and the signal clicked. */
-export function SignalMap({ signals, focus, onBoundsChange, onSelect, label, className }: SignalMapProps) {
+export function SignalMap({
+  signals,
+  focus,
+  onBoundsChange,
+  onSelect,
+  label,
+  mode = 'points',
+  className,
+}: SignalMapProps) {
   const { containerRef, map } = useMapLibre();
   const ready = useRef(false);
-  const latest = useRef({ signals, onBoundsChange, onSelect });
+  const latest = useRef({ signals, onBoundsChange, onSelect, mode });
   useEffect(() => {
-    latest.current = { signals, onBoundsChange, onSelect };
+    latest.current = { signals, onBoundsChange, onSelect, mode };
   });
 
   useEffect(() => {
@@ -118,7 +210,8 @@ export function SignalMap({ signals, focus, onBoundsChange, onSelect, label, cla
     const setup = () => {
       addLayers(map);
       ready.current = true;
-      (map.getSource(SOURCE) as GeoJSONSource).setData(toFeatures(latest.current.signals));
+      setData(map, latest.current.signals);
+      applyMode(map, latest.current.mode);
       latest.current.onBoundsChange(boundsOf(map));
     };
     if (map.isStyleLoaded()) setup();
@@ -141,7 +234,8 @@ export function SignalMap({ signals, focus, onBoundsChange, onSelect, label, cla
     map.on('moveend', moved);
     map.on('click', CLUSTERS, clickCluster);
     map.on('click', POINTS, clickPoint);
-    for (const layer of [CLUSTERS, POINTS]) {
+    map.on('click', HEAT_POINTS, clickPoint);
+    for (const layer of [CLUSTERS, POINTS, HEAT_POINTS]) {
       map.on('mouseenter', layer, pointer);
       map.on('mouseleave', layer, plain);
     }
@@ -151,7 +245,8 @@ export function SignalMap({ signals, focus, onBoundsChange, onSelect, label, cla
       map.off('moveend', moved);
       map.off('click', CLUSTERS, clickCluster);
       map.off('click', POINTS, clickPoint);
-      for (const layer of [CLUSTERS, POINTS]) {
+      map.off('click', HEAT_POINTS, clickPoint);
+      for (const layer of [CLUSTERS, POINTS, HEAT_POINTS]) {
         map.off('mouseenter', layer, pointer);
         map.off('mouseleave', layer, plain);
       }
@@ -159,8 +254,12 @@ export function SignalMap({ signals, focus, onBoundsChange, onSelect, label, cla
   }, [map]);
 
   useEffect(() => {
-    if (map && ready.current) (map.getSource(SOURCE) as GeoJSONSource).setData(toFeatures(signals));
+    if (map && ready.current) setData(map, signals);
   }, [map, signals]);
+
+  useEffect(() => {
+    if (map && ready.current) applyMode(map, mode);
+  }, [map, mode]);
 
   useEffect(() => {
     if (map && focus)
