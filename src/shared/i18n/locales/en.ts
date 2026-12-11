@@ -51,6 +51,56 @@ export const en: Translation = {
       text: 'A street light that stays dark, internet that keeps dropping, a bus that is always late… Report it with its location; reports of the same problem in the same place from different people join into one signal, with the evidence in view.',
       note: 'Your exact address is never shown; locations are displayed approximately.',
     },
+    visual: {
+      label: 'Reports from different people join into one signal on the map',
+      cardTitle: 'Deep pothole on the road',
+      cardStatus: 'Active',
+      cardMeta: '7 reports, confirmed by 8 people',
+    },
+    steps: {
+      title: 'How it works',
+      report: {
+        title: 'Report the problem',
+        text: 'Mark what you saw on the map, describe it briefly and pick a category. You can add a photo too.',
+      },
+      join: {
+        title: 'Reports join up',
+        text: 'Reports of the same problem in the same place come together in one signal, so you can see how many people it affects.',
+      },
+      follow: {
+        title: 'Follow it together',
+        text: 'Say “me too” or “it’s fixed” to decide the signal’s status together, and hear about it when it changes.',
+      },
+    },
+    features: {
+      title: 'What you can do',
+      text: 'Sinyalio is not an official complaints channel; it gathers the problems around you on a shared map everyone can see.',
+      map: {
+        title: 'Explore the map',
+        text: 'Filter open and resolved signals in your city by category and time.',
+      },
+      heat: { title: 'Heat view', text: 'See at a glance where problems cluster.' },
+      categories: {
+        title: 'Every kind of problem',
+        text: 'Transport, roads, lighting, internet, cleaning, noise, accessibility and more.',
+      },
+      follow: {
+        title: 'Follow and get notified',
+        text: 'Hear in the app and by e-mail when a signal you follow changes.',
+      },
+      privacy: {
+        title: 'Privacy first',
+        text: 'Your identity and exact address are never shown; locations are approximate.',
+      },
+      moderation: {
+        title: 'Content you can trust',
+        text: 'Automatic screening and moderation filter out personal data and abuse.',
+      },
+    },
+    closing: {
+      title: 'Be the first to make a problem around you visible.',
+      text: 'Creating an account is free, and you do not even need one to explore the map.',
+    },
     osmAttribution: 'Map data © OpenStreetMap contributors',
   },
   home: {
